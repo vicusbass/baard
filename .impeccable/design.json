@@ -1,52 +1,97 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-30T14:24:04Z",
+  "generatedAt": "2026-12-30T15:14:20Z",
   "title": "Design System: Baard Kolstad",
   "extensions": {
     "colorMeta": {
-      "ink": {
+      "night": {
         "role": "neutral",
-        "displayName": "Studio Ink",
-        "canonical": "#151311",
+        "displayName": "Studio Night",
+        "canonical": "#0b0f12",
         "tonalRamp": [
-          "#0c0b0a",
-          "#282625",
-          "#474542",
-          "#686563",
-          "#8b8986",
-          "#b0adaa",
-          "#d2d0ce",
-          "#efeeed"
+          "#0a0b0d",
+          "#242729",
+          "#414649",
+          "#62676b",
+          "#848a8e",
+          "#a9afb3",
+          "#ced1d4",
+          "#edeff0"
         ]
       },
-      "bone": {
+      "snow": {
         "role": "neutral",
-        "displayName": "Drumhead Bone",
-        "canonical": "#e9e4dc",
+        "displayName": "Snow",
+        "canonical": "#f5f9fb",
         "tonalRamp": [
-          "#0c0b09",
-          "#292622",
-          "#48443f",
-          "#6a655e",
-          "#8d8881",
-          "#b2ada6",
-          "#d4d0cb",
-          "#f0eeeb"
+          "#0a0b0c",
+          "#252728",
+          "#434547",
+          "#636768",
+          "#868a8b",
+          "#abaeb0",
+          "#cfd1d3",
+          "#edefef"
         ]
       },
-      "brass": {
+      "ember": {
         "role": "primary",
-        "displayName": "Cymbal Brass",
-        "canonical": "#c9a36a",
+        "displayName": "Ember",
+        "canonical": "#ff6a2b",
         "tonalRamp": [
-          "#130900",
-          "#352201",
-          "#5c3f06",
-          "#825f25",
-          "#a7824a",
-          "#cda76e",
-          "#e8cda5",
-          "#fcecd5"
+          "#1d0200",
+          "#461300",
+          "#762802",
+          "#ac3c00",
+          "#e3540e",
+          "#fe885d",
+          "#ffc1aa",
+          "#ffe9e2"
+        ]
+      },
+      "tube": {
+        "role": "secondary",
+        "displayName": "Light-Tube Blue",
+        "canonical": "#a3d5ff",
+        "tonalRamp": [
+          "#000c19",
+          "#0a293f",
+          "#1f4968",
+          "#3c6b90",
+          "#5f8fb6",
+          "#85b4da",
+          "#b6d5f1",
+          "#e2f1fe"
+        ]
+      },
+      "magenta": {
+        "role": "tertiary",
+        "displayName": "Magenta",
+        "canonical": "#ff52b9",
+        "tonalRamp": [
+          "#1d0010",
+          "#4a0030",
+          "#7c0354",
+          "#b30b7b",
+          "#e435a1",
+          "#fe78c2",
+          "#ffb9dc",
+          "#ffe7f2"
+        ]
+      },
+      "maple": {
+        "role": "tertiary",
+        "displayName": "Maple",
+        "canonical": "#dba468",
+        "tonalRamp": [
+          "#160700",
+          "#392000",
+          "#623b01",
+          "#8c5919",
+          "#b17d41",
+          "#d7a26a",
+          "#eecaa3",
+          "#fdebda"
         ]
       }
     },
@@ -55,228 +100,246 @@
         "displayName": "Display",
         "purpose": "His name in the hero. Used once."
       },
-      "headline": {
-        "displayName": "Headline",
-        "purpose": "Section headings and the past shows title."
+      "heading": {
+        "displayName": "Heading",
+        "purpose": "Section headings and page titles."
       },
-      "title": {
-        "displayName": "Title",
-        "purpose": "Gear card names."
+      "date": {
+        "displayName": "Date",
+        "purpose": "Show dates."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Lines under headings; cities, years and gear groups in bold."
       },
       "body": {
         "displayName": "Body",
-        "purpose": "The bio."
-      },
-      "body-small": {
-        "displayName": "Body small",
-        "purpose": "Gear descriptions and supporting lines."
+        "purpose": "Running text and menu links."
       },
       "button": {
         "displayName": "Button",
-        "purpose": "Both button styles, in capitals."
+        "purpose": "Button labels, in sentence case."
       },
-      "label": {
-        "displayName": "Label",
-        "purpose": "Tags, band names and years."
-      },
-      "eyebrow": {
-        "displayName": "Eyebrow",
-        "purpose": "Brass label above home page section headings."
+      "small": {
+        "displayName": "Small",
+        "purpose": "Band and year under an album."
       }
     },
     "shadows": [],
     "motion": [
       {
+        "name": "rise",
+        "value": "0.9s cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "His name rises once on load, as one piece."
+      },
+      {
+        "name": "heading-rise",
+        "value": "0.7s cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Section headings rise word by word, once, as they scroll in."
+      },
+      {
+        "name": "cover-wipe",
+        "value": "0.8s cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Covers wipe up over the band's colour, once, as they scroll in."
+      },
+      {
+        "name": "glitch",
+        "value": "0.55s step-end",
+        "purpose": "One visible album cover at random tears every 1.8 to 4.5 seconds."
+      },
+      {
         "name": "hover",
-        "value": "0.25s",
-        "purpose": "Color, border and album lift changes on hover."
+        "value": "0.15s",
+        "purpose": "Colour changes on hover, and the album text inset."
       },
       {
-        "name": "letter-rise",
-        "value": "0.7s cubic-bezier(.2, 1.4, .3, 1)",
-        "purpose": "Hero name, one letter every 0.055s."
-      },
-      {
-        "name": "photo-settle",
-        "value": "2.4s ease-out",
-        "purpose": "Hero photo scales from 1.06 to 1."
-      },
-      {
-        "name": "reveal",
-        "value": "0.7s ease",
-        "purpose": "Blocks fade up 22px once on scroll."
-      },
-      {
-        "name": "tile-pop",
-        "value": "0.7s cubic-bezier(.2, 1.3, .35, 1)",
-        "purpose": "Album tiles enter with a slight tilt, 0.08s apart."
-      },
-      {
-        "name": "title-glitch",
-        "value": "0.5s steps(1, end)",
-        "purpose": "Hero name, every 4 to 8 seconds."
-      },
-      {
-        "name": "cover-glitch",
-        "value": "0.55s steps(1, end)",
-        "purpose": "One random album cover, every 1.2 to 3 seconds."
+        "name": "menu-icon",
+        "value": "0.3s",
+        "purpose": "Drumsticks cross into an X."
       }
     ],
     "breakpoints": [
       {
-        "name": "bio-photo-wide",
+        "name": "hero-buttons",
         "value": "480px"
       },
       {
-        "name": "show-row-inline",
-        "value": "560px"
-      },
-      {
-        "name": "albums-auto",
-        "value": "600px"
-      },
-      {
-        "name": "gear-two",
+        "name": "name-two-lines",
         "value": "640px"
       },
       {
-        "name": "nav",
+        "name": "show-row",
         "value": "720px"
       },
       {
-        "name": "gear-three",
-        "value": "964px"
+        "name": "albums-four",
+        "value": "760px"
+      },
+      {
+        "name": "nav",
+        "value": "820px"
+      },
+      {
+        "name": "bio-two",
+        "value": "900px"
+      },
+      {
+        "name": "kit-stage",
+        "value": "880px"
       }
     ]
   },
   "components": [
     {
-      "name": "Solid Button",
+      "name": "Ember Button",
       "kind": "button",
-      "refersTo": "button-solid",
-      "description": "The main action: contact and booking.",
-      "html": "<a class=\"ds-btn-solid\" href=\"#\">GET IN TOUCH <svg aria-hidden=\"true\" width=\"14\" height=\"10\" viewBox=\"0 0 14 10\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\"><path d=\"M0 5h12M8.5 1.5 12 5 8.5 8.5\"/></svg></a>",
-      "css": ".ds-btn-solid { display: inline-flex; align-items: center; gap: 10px; border-radius: 2px; font-family: var(--font-sans, 'Space Grotesk', sans-serif); font-size: 12px; letter-spacing: .18em; text-decoration: none; cursor: pointer; background: var(--color-brass, #c9a36a); color: var(--color-ink, #151311); padding: 14px 24px; font-weight: 600; transition: opacity .25s; } .ds-btn-solid:hover, .ds-btn-solid:active { opacity: .85; } .ds-btn-solid:focus-visible { outline: 2px solid var(--color-brass, #c9a36a); outline-offset: 3px; }"
+      "refersTo": "button-ember",
+      "description": "The main action on the photo or on night.",
+      "html": "<a class=\"ds-btn-ember\" href=\"#\">Tour dates</a>",
+      "css": ".ds-btn-ember { display: inline-flex; box-sizing: border-box; min-height: 56px; align-items: center; justify-content: center; gap: 12px; border: 2px solid transparent; padding: 12px 28px; font-family: var(--font-schibsted, 'Schibsted Grotesk', system-ui, sans-serif); font-size: 1.125rem; font-weight: 750; line-height: 1.2; text-decoration: none; cursor: pointer; background: var(--color-ember, #ff6a2b); color: var(--color-night, #0b0f12); transition: background-color .15s, border-color .15s, color .15s; } .ds-btn-ember:hover, .ds-btn-ember:active { background: var(--color-snow, #f5f9fb); color: var(--color-night, #0b0f12); } .ds-btn-ember:focus-visible { outline: 3px solid var(--color-snow, #f5f9fb); outline-offset: 4px; }"
+    },
+    {
+      "name": "Night Button",
+      "kind": "button",
+      "refersTo": "button-night",
+      "description": "The main action on a coloured field.",
+      "html": "<div class=\"ds-on-magenta\"><a class=\"ds-btn-night\" href=\"#\">Email Baard</a></div>",
+      "css": ".ds-on-magenta { background: var(--color-magenta, #ff52b9); color: var(--color-night, #0b0f12); padding: 24px; } .ds-btn-night { display: inline-flex; box-sizing: border-box; min-height: 56px; align-items: center; justify-content: center; gap: 12px; border: 2px solid transparent; padding: 12px 28px; font-family: var(--font-schibsted, 'Schibsted Grotesk', system-ui, sans-serif); font-size: 1.125rem; font-weight: 750; line-height: 1.2; text-decoration: none; cursor: pointer; background: var(--color-night, #0b0f12); color: var(--color-snow, #f5f9fb); transition: background-color .15s, border-color .15s, color .15s; } .ds-btn-night:hover, .ds-btn-night:active { background: var(--color-snow, #f5f9fb); color: var(--color-night, #0b0f12); } .ds-btn-night:focus-visible { outline: 3px solid var(--color-night, #0b0f12); outline-offset: 4px; }"
     },
     {
       "name": "Outline Button",
       "kind": "button",
       "refersTo": "button-outline",
-      "description": "The hero action, over the photo.",
-      "html": "<a class=\"ds-btn-outline\" href=\"#\">SEE TOUR DATES <svg aria-hidden=\"true\" width=\"14\" height=\"10\" viewBox=\"0 0 14 10\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\"><path d=\"M0 5h12M8.5 1.5 12 5 8.5 8.5\"/></svg></a>",
-      "css": ".ds-btn-outline { display: inline-flex; align-items: center; gap: 10px; border-radius: 2px; font-family: var(--font-sans, 'Space Grotesk', sans-serif); font-size: 12px; letter-spacing: .18em; text-decoration: none; cursor: pointer; border: 1px solid rgba(201, 163, 106, .5); color: var(--color-brass, #c9a36a); padding: 13px 22px; transition: all .25s; } .ds-btn-outline:hover, .ds-btn-outline:active { background: var(--color-brass, #c9a36a); color: var(--color-ink, #151311); } .ds-btn-outline:focus-visible { outline: 2px solid var(--color-brass, #c9a36a); outline-offset: 3px; }"
-    },
-    {
-      "name": "Social Button",
-      "kind": "button",
-      "refersTo": "social-button",
-      "description": "Round footer link to a social profile.",
-      "html": "<a class=\"ds-social\" href=\"#\" aria-label=\"Instagram\">IG</a>",
-      "css": ".ds-social { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; box-sizing: border-box; border: 1px solid rgba(233, 228, 220, 0.35); border-radius: 9999px; font-family: var(--font-sans, 'Space Grotesk', sans-serif); font-size: 11.5px; font-weight: 600; letter-spacing: .06em; color: var(--color-bone, #e9e4dc); text-decoration: none; transition: color .25s, background-color .25s, border-color .25s; } .ds-social:hover, .ds-social:active { background: var(--color-brass, #c9a36a); border-color: var(--color-brass, #c9a36a); color: var(--color-ink, #151311); } .ds-social:focus-visible { outline: 2px solid var(--color-brass, #c9a36a); outline-offset: 3px; }"
+      "description": "The second action beside a solid one.",
+      "html": "<div class=\"ds-on-ember\"><a class=\"ds-btn-outline\" href=\"#\">Home page</a></div>",
+      "css": ".ds-on-ember { background: var(--color-ember, #ff6a2b); color: var(--color-night, #0b0f12); padding: 24px; } .ds-btn-outline { display: inline-flex; box-sizing: border-box; min-height: 56px; align-items: center; justify-content: center; gap: 12px; border: 2px solid var(--color-night, #0b0f12); padding: 12px 28px; font-family: var(--font-schibsted, 'Schibsted Grotesk', system-ui, sans-serif); font-size: 1.125rem; font-weight: 750; line-height: 1.2; text-decoration: none; cursor: pointer; background: transparent; color: var(--color-night, #0b0f12); transition: background-color .15s, border-color .15s, color .15s; } .ds-btn-outline:hover, .ds-btn-outline:active { background: var(--color-night, #0b0f12); color: var(--color-snow, #f5f9fb); } .ds-btn-outline:focus-visible { outline: 3px solid var(--color-night, #0b0f12); outline-offset: 4px; }"
     },
     {
       "name": "Text Link",
       "kind": "custom",
-      "description": "Quiet navigation between lists and pages.",
+      "description": "Standalone links: past shows, social links, credit.",
       "html": "<a class=\"ds-link\" href=\"#\">Past shows</a>",
-      "css": ".ds-link { display: inline-flex; align-items: center; min-height: 44px; font-family: var(--font-sans, 'Space Grotesk', sans-serif); font-size: 14px; font-weight: 600; color: rgba(233, 228, 220, 0.8); text-decoration: underline; text-decoration-color: rgba(233, 228, 220, 0.3); text-underline-offset: 4px; transition: color .15s, text-decoration-color .15s; } .ds-link:hover, .ds-link:active { color: var(--color-brass, #c9a36a); text-decoration-color: var(--color-brass, #c9a36a); } .ds-link:focus-visible { outline: 2px solid var(--color-brass, #c9a36a); outline-offset: 3px; }"
+      "css": ".ds-link { display: inline-flex; min-height: 44px; align-items: center; font-family: var(--font-schibsted, 'Schibsted Grotesk', system-ui, sans-serif); font-size: 1.125rem; font-weight: 700; color: inherit; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; } .ds-link:hover, .ds-link:active { text-decoration-thickness: 4px; } .ds-link:focus-visible { outline: 3px solid var(--color-snow, #f5f9fb); outline-offset: 4px; }"
     },
     {
-      "name": "Tags",
-      "kind": "chip",
-      "refersTo": "tag",
-      "description": "What kind of show it is. Clinics are brass.",
-      "html": "<span class=\"ds-tag\">LEPROUS</span> <span class=\"ds-tag ds-tag-clinic\">CLINIC</span>",
-      "css": ".ds-tag { display: inline-block; padding: 5px 10px; border: 1px solid rgba(233, 228, 220, 0.2); border-radius: 2px; font-family: var(--font-sans, 'Space Grotesk', sans-serif); font-size: 11px; letter-spacing: .12em; color: rgba(233, 228, 220, 0.6); } .ds-tag-clinic { border-color: rgba(201, 163, 106, .5); color: var(--color-brass, #c9a36a); }"
+      "name": "Navigation",
+      "kind": "nav",
+      "description": "Solid night header with an ember bar under the current section.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Primary\"><a class=\"ds-nav-name\" href=\"#\">Baard Kolstad</a><span class=\"ds-nav-links\"><a href=\"#\" aria-current=\"true\">Shows</a><a href=\"#\">Watch</a><a href=\"#\">Records</a></span></nav>",
+      "css": ".ds-nav { display: flex; height: 64px; align-items: center; justify-content: space-between; gap: 32px; padding: 0 20px; background: var(--color-night, #0b0f12); color: var(--color-snow, #f5f9fb); font-family: var(--font-schibsted, 'Schibsted Grotesk', system-ui, sans-serif); font-size: 1.125rem; font-weight: 600; } .ds-nav a { color: inherit; text-decoration: none; } .ds-nav a:hover, .ds-nav a:active { color: var(--color-ember, #ff6a2b); } .ds-nav a:focus-visible { outline: 3px solid var(--color-snow, #f5f9fb); outline-offset: 4px; } .ds-nav-name { font-family: var(--font-league-gothic, 'League Gothic', sans-serif); font-weight: 400; text-transform: uppercase; font-size: 1.75rem; line-height: 1; white-space: nowrap; } .ds-nav-links { display: flex; gap: 24px; } .ds-nav-links a { display: flex; box-sizing: border-box; height: 64px; align-items: center; border-block: 4px solid transparent; } .ds-nav-links a[aria-current] { border-bottom-color: var(--color-ember, #ff6a2b); }"
     },
     {
       "name": "Show Row",
       "kind": "custom",
-      "description": "Signature list row: date, venue, tag, tickets.",
-      "html": "<div class=\"ds-show\"><div><span class=\"ds-show-date\">JAN 14</span><span class=\"ds-show-year\">2027</span></div><div><div class=\"ds-show-venue\">Kilden Performing Arts Centre</div><div class=\"ds-show-city\">Kristiansand, Norway</div></div><div class=\"ds-show-end\"><span class=\"ds-show-tag\">LEPROUS</span><a class=\"ds-show-link\" href=\"#\">TICKETS</a></div></div>",
-      "css": ".ds-show { display: grid; grid-template-columns: 76px minmax(0, 1fr) auto; align-items: center; column-gap: 28px; padding: 22px 16px; border-bottom: 1px solid rgba(233, 228, 220, 0.1); font-family: var(--font-sans, 'Space Grotesk', sans-serif); color: var(--color-bone, #e9e4dc); transition: background-color .25s; } .ds-show:hover { background: rgba(201, 163, 106, .06); } .ds-show-date { display: block; font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--color-brass, #c9a36a); } .ds-show-year { display: block; margin-top: 2px; font-size: 11px; letter-spacing: .1em; color: rgba(233, 228, 220, 0.6); } .ds-show-venue { font-size: 17px; font-weight: 600; } .ds-show-city { margin-top: 2px; font-size: 12px; color: rgba(233, 228, 220, 0.6); } .ds-show-end { display: flex; align-items: center; gap: 14px; } .ds-show-tag { padding: 5px 10px; border: 1px solid rgba(233, 228, 220, 0.2); border-radius: 2px; font-size: 11px; letter-spacing: .12em; color: rgba(233, 228, 220, 0.6); } .ds-show-link { display: inline-flex; align-items: center; min-height: 44px; font-size: 12px; letter-spacing: .1em; color: rgba(233, 228, 220, 0.8); text-decoration: underline; text-decoration-color: rgba(233, 228, 220, 0.3); text-underline-offset: 4px; transition: color .15s; } .ds-show-link:hover, .ds-show-link:active { color: var(--color-brass, #c9a36a); } .ds-show-link:focus-visible { outline: 2px solid var(--color-brass, #c9a36a); outline-offset: 3px; }"
-    },
-    {
-      "name": "Gear Card",
-      "kind": "card",
-      "refersTo": "gear-card",
-      "description": "One piece of kit with its specs. Not a link, so it never lifts.",
-      "html": "<div class=\"ds-gear\"><div class=\"ds-gear-head\"><span class=\"ds-gear-name\">Three snare voices</span><span class=\"ds-gear-label\">SNARES</span></div><p class=\"ds-gear-text\">One for the whisper, one for the punch, one for the crack.</p><div class=\"ds-gear-row\"><span>Sensitone Maple</span><span class=\"ds-gear-size\">14×5</span></div><div class=\"ds-gear-row\"><span>Reference Brass</span><span class=\"ds-gear-size\">14×6.5</span></div></div>",
-      "css": ".ds-gear { padding: 28px; border: 1px solid rgba(233, 228, 220, 0.14); border-radius: 6px; background: rgba(233, 228, 220, 0.02); font-family: var(--font-sans, 'Space Grotesk', sans-serif); color: var(--color-bone, #e9e4dc); transition: border-color .25s; } .ds-gear:hover { border-color: var(--color-brass, #c9a36a); } .ds-gear-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; } .ds-gear-name { font-size: 16px; font-weight: 600; } .ds-gear-label { font-size: 11px; letter-spacing: .14em; color: var(--color-brass, #c9a36a); } .ds-gear-text { margin: 12px 0 16px; font-size: 14px; line-height: 1.7; color: rgba(233, 228, 220, 0.65); } .ds-gear-row { display: flex; justify-content: space-between; padding: 0 0 8px; margin-bottom: 8px; border-bottom: 1px solid rgba(233, 228, 220, 0.1); font-size: 12px; color: rgba(233, 228, 220, 0.75); } .ds-gear-row:last-child { border-bottom: 0; margin-bottom: 0; padding-bottom: 0; } .ds-gear-size { color: rgba(233, 228, 220, 0.6); }"
+      "refersTo": "show-row",
+      "description": "One date. With tickets, the whole row is a link: a line draws under the city and the button turns snow.",
+      "html": "<div class=\"ds-shows\"><div class=\"ds-show\"><time class=\"ds-show-day\" datetime=\"2027-01-14\">14 Jan</time><div><div class=\"ds-show-city\"><span>Kristiansand, Norway</span></div><div>Kilden Performing Arts Centre</div></div><div>Leprous, Thursday</div><a class=\"ds-show-buy\" href=\"#\">Tickets</a></div></div>",
+      "css": ".ds-shows { background: var(--color-ember, #ff6a2b); color: var(--color-night, #0b0f12); padding: 24px; font-family: var(--font-schibsted, 'Schibsted Grotesk', system-ui, sans-serif); font-size: 1.125rem; line-height: 1.55; } .ds-show { position: relative; display: grid; grid-template-columns: 130px minmax(0, 1fr) auto auto; align-items: center; gap: 24px; border-block: 2px solid currentColor; padding: 24px 0; } .ds-show-day { font-family: var(--font-league-gothic, 'League Gothic', sans-serif); font-weight: 400; text-transform: uppercase; font-size: clamp(2.5rem, 1.7rem + 2.8vw, 4.25rem); line-height: .86; white-space: nowrap; } .ds-show-city { font-size: clamp(1.25rem, 1.05rem + .8vw, 1.625rem); font-weight: 700; line-height: 1.2; } .ds-show-city span { padding-bottom: 2px; background: linear-gradient(currentColor, currentColor) 0 100% / 0 4px no-repeat; transition: background-size .25s cubic-bezier(.16, 1, .3, 1); } .ds-show-buy { display: inline-flex; min-height: 56px; box-sizing: border-box; align-items: center; padding: 12px 28px; background: var(--color-night, #0b0f12); color: var(--color-snow, #f5f9fb); font-weight: 750; text-decoration: none; transition: background-color .15s, color .15s; } .ds-show-buy::after { content: ''; position: absolute; inset: 0; } .ds-show:hover .ds-show-city span, .ds-show:focus-within .ds-show-city span { background-size: 100% 4px; } .ds-show:hover .ds-show-buy, .ds-show:focus-within .ds-show-buy { background: var(--color-snow, #f5f9fb); color: var(--color-night, #0b0f12); } .ds-show-buy:focus-visible { outline: 3px solid var(--color-night, #0b0f12); outline-offset: 4px; }"
     },
     {
       "name": "Album Tile",
       "kind": "card",
-      "description": "Album cover linking to Spotify. The whole tile is the link; the square stands in for the artwork.",
-      "html": "<a class=\"ds-album\" href=\"#\"><span class=\"ds-album-cover\"></span><span class=\"ds-album-title\">Pitfalls</span><span class=\"ds-album-meta\">LEPROUS 2019</span></a>",
-      "css": ".ds-album { display: block; width: 220px; font-family: var(--font-sans, 'Space Grotesk', sans-serif); color: var(--color-bone, #e9e4dc); text-decoration: none; transition: transform .25s; } .ds-album:hover { transform: translateY(-4px); } .ds-album-cover { display: block; aspect-ratio: 1; margin-bottom: 12px; border: 1px solid rgba(233, 228, 220, 0.12); border-radius: 4px; background: #1a1712; } .ds-album-title { display: block; font-size: 14px; font-weight: 600; line-height: 1.3; transition: color .15s; } .ds-album:hover .ds-album-title, .ds-album:active .ds-album-title { color: var(--color-brass, #c9a36a); } .ds-album-meta { display: block; margin-top: 3px; font-size: 11px; letter-spacing: .1em; color: rgba(233, 228, 220, 0.6); } @media (prefers-reduced-motion: reduce) { .ds-album { transition: none; } } .ds-album:focus-visible { outline: 2px solid var(--color-brass, #c9a36a); outline-offset: 3px; }"
+      "description": "A record, marked and filled on hover with its band's colour.",
+      "html": "<a class=\"ds-album\" href=\"#\"><span class=\"ds-album-cover\"></span><span class=\"ds-album-text\"><span class=\"ds-album-title\">Dream Chaser</span><span class=\"ds-album-band\">Rendezvous Point, 2024</span></span></a>",
+      "css": ".ds-album { --band: var(--color-magenta, #ff52b9); display: block; width: 240px; border-bottom: 6px solid var(--band); background: var(--color-night, #0b0f12); color: var(--color-snow, #f5f9fb); font-family: var(--font-schibsted, 'Schibsted Grotesk', system-ui, sans-serif); font-size: 1.125rem; text-decoration: none; transition: background-color .15s, color .15s; } .ds-album-cover { display: block; aspect-ratio: 1; background: var(--color-maple, #dba468); } .ds-album-text { display: block; padding: 12px 8px 8px 0; transition: padding .15s; } .ds-album-title { display: block; font-weight: 700; line-height: 1.2; } .ds-album-band { display: block; margin-top: 4px; font-size: .9375rem; line-height: 1.35; color: var(--band); } .ds-album:hover, .ds-album:focus-visible, .ds-album:active { background: var(--band); color: var(--color-night, #0b0f12); } .ds-album:hover .ds-album-band, .ds-album:focus-visible .ds-album-band, .ds-album:active .ds-album-band { color: inherit; } .ds-album:hover .ds-album-text, .ds-album:focus-visible .ds-album-text { padding-left: 12px; } .ds-album:focus-visible { outline: 3px solid var(--color-snow, #f5f9fb); outline-offset: 4px; }"
     },
     {
-      "name": "Header Navigation",
-      "kind": "nav",
-      "description": "Fixed header on wide screens. Contact is brass.",
-      "html": "<nav class=\"ds-nav\" aria-label=\"Primary\"><a class=\"ds-nav-home\" href=\"#\">BK</a><span class=\"ds-nav-links\"><a href=\"#\">BIO</a><a href=\"#\">GEAR</a><a href=\"#\">MUSIC</a><a href=\"#\">TOUR</a><a class=\"ds-nav-contact\" href=\"#\">CONTACT</a></span></nav>",
-      "css": ".ds-nav { display: flex; align-items: center; justify-content: space-between; padding: 16px 56px; border-bottom: 1px solid rgba(233, 228, 220, 0.08); background: rgba(21, 19, 17, .7); backdrop-filter: blur(12px); font-family: var(--font-sans, 'Space Grotesk', sans-serif); } .ds-nav a { color: rgba(233, 228, 220, 0.8); text-decoration: none; transition: color .15s; } .ds-nav a:hover, .ds-nav a:active { color: var(--color-brass, #c9a36a); } .ds-nav a:focus-visible { outline: 2px solid var(--color-brass, #c9a36a); outline-offset: 3px; } .ds-nav a.ds-nav-home { font-size: 13px; font-weight: 700; letter-spacing: .24em; color: var(--color-bone, #e9e4dc); } .ds-nav-links { display: flex; gap: 28px; font-size: 11px; letter-spacing: .16em; } .ds-nav a.ds-nav-contact { color: var(--color-brass, #c9a36a); }"
+      "name": "Play Block",
+      "kind": "button",
+      "description": "Starts the video from the corner of its poster.",
+      "html": "<button class=\"ds-play\" type=\"button\"><svg aria-hidden=\"true\" width=\"18\" height=\"18\" viewBox=\"0 0 20 20\" fill=\"currentColor\"><path d=\"M4 1.5 18 10 4 18.5z\"/></svg>Play</button>",
+      "css": ".ds-play { display: inline-flex; min-height: 56px; align-items: center; justify-content: center; gap: 12px; border: 0; padding: 20px 36px; background: var(--color-ember, #ff6a2b); color: var(--color-night, #0b0f12); font-family: var(--font-schibsted, 'Schibsted Grotesk', system-ui, sans-serif); font-size: clamp(1.25rem, 1.05rem + .8vw, 1.625rem); font-weight: 700; line-height: 1; cursor: pointer; transition: background-color .15s; } .ds-play:hover, .ds-play:active { background: var(--color-snow, #f5f9fb); } .ds-play:focus-visible { outline: 3px solid var(--color-snow, #f5f9fb); outline-offset: 4px; }"
+    },
+    {
+      "name": "Hero Bands",
+      "kind": "custom",
+      "description": "The bands he plays in, each with a bar in its own colour.",
+      "html": "<ul class=\"ds-bands\"><li style=\"--band:#ff6a2b\">Leprous</li><li style=\"--band:#ff52b9\">Rendezvous Point</li><li style=\"--band:#dba468\">ICS Vortex</li></ul>",
+      "css": ".ds-bands { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 0; padding: 24px; list-style: none; background: var(--color-night, #0b0f12); color: var(--color-snow, #f5f9fb); } .ds-bands li { border-bottom: 6px solid var(--band); padding-bottom: 6px; font-family: var(--font-league-gothic, 'League Gothic', sans-serif); font-size: 3rem; line-height: 1; text-transform: uppercase; }"
     }
   ],
   "narrative": {
-    "northStar": "Brass in a Dark Room",
-    "overview": "The site is a dim studio seen from just behind the glass. The room is near-black and slightly warm, the text is the soft off-white of a drumhead, and brass is the cymbal edge that catches the light. The photograph of Baard behind the kit sets all three colors, and the interface borrows them.\n\nEverything around the music stays quiet. Surfaces are flat, lines are hairlines, and one typeface does all the talking. That stillness gives the photograph, the album art and the dates room, and it lets dry one-line headings land without help.\n\nThe calm breaks in one way only: a glitch, like a bad video feed, that briefly hits his name and the album covers. It is the signature effect, and it stays in those two places. The site also rejects the look its genre invites: no blackletter, skulls, blood red or grunge.",
+    "northStar": "House Lights On",
+    "overview": "This is the familiar band-site layout, played by one particular drummer. It opens on a full-width photo, a huge name and a tour button, because fans already know how to use that. The character comes from what follows: whole sections in flat ember orange, light-tube blue and magenta, colours found in his photo and on his record covers.\n\nThe lettering is tall, plain and uppercase. Size gives it force, not effects. The copy does the joking, so the design keeps a straight face: \"Coming to hit things near you.\" is set exactly like a serious headline. When being loud and being easy to use pull apart, easy to use wins.\n\nThe site is about the drummer, not one of his bands, so each band has its own colour on the records and no band's look sets the tone. It rejects the standard metal page: black and white anonymity, blackletter, skulls, blood red and grunge.",
     "keyCharacteristics": [
-      "Near-black, warm, always dark",
-      "Brass for dates, labels, links and actions",
-      "One typeface, from 11px labels to a 124px name",
-      "Flat surfaces separated by hairlines",
-      "Real photography and real album art, never decoration",
-      "One signature glitch, in two places"
+      "Full-width sections, each a flat field of one colour",
+      "One tall uppercase typeface for the name, headings and dates; one grotesk for reading",
+      "Square corners, solid buttons, 2px rules, no shadows",
+      "Photos and covers in their natural colour",
+      "Dry, deadpan headings with nothing above them",
+      "His name rises once on load, and the headings follow it word by word"
     ],
     "rules": [
       {
-        "name": "The Bone Opacity Rule",
-        "body": "Softer text is bone at lower opacity, never a separate grey. Do not go below 55% for text: 50% measures about 4.4:1 on ink and fails the 4.5:1 contrast standard.",
+        "name": "The Whole Field Rule",
+        "body": "Colour covers a full-width section edge to edge, or it marks one specific thing. No gradients, tints or coloured cards inside a section. The only gradient is the shade under the hero text.",
         "section": "colors"
       },
       {
-        "name": "The Lights Stay Down Rule",
-        "body": "The site is always dark. There is no light theme and no light section.",
+        "name": "The Night on Colour Rule",
+        "body": "Text on ember, blue, magenta or maple is always night. Snow on ember or magenta is below 3:1 and fails.",
         "section": "colors"
       },
       {
-        "name": "The Eleven Pixel Rule",
-        "body": "Nothing is set smaller than 11px.",
+        "name": "The Every Band Its Own Colour Rule",
+        "body": "On the records, the band colour sets the band line, the bar under the tile and the hover fill. A new band gets its own colour or snow, never another band's. Albums run by release date, newest first.",
+        "section": "colors"
+      },
+      {
+        "name": "The Straight Face Rule",
+        "body": "Display lettering is plain League Gothic. No stretched, mixed-width, distorted or novelty letters, and no letter-by-letter effects. The joke is in the words.",
         "section": "typography"
       },
       {
-        "name": "The One Voice Rule",
-        "body": "Space Grotesk sets everything. Show contrast with weight, size and spacing, not a second typeface.",
+        "name": "The Nothing Above the Heading Rule",
+        "body": "A section starts with its heading. No small spaced labels, eyebrows or numbers above it. If a section needs explaining, put a full sentence underneath.",
         "section": "typography"
       },
       {
-        "name": "The Flat Room Rule",
-        "body": "No drop shadows and no glow, at rest or on hover. If something needs to stand apart, give it a hairline border or a faint tint.",
+        "name": "The Two Voices Rule",
+        "body": "League Gothic is for the name, headings, dates and big figures. Everything else is Schibsted Grotesk in sentence case.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Field Rule",
+        "body": "No drop shadows, glows, blurs or glass. If something must stand out, give it a solid fill.",
         "section": "elevation"
+      },
+      {
+        "name": "The Lights On Rule",
+        "body": "Do not dim, tint or turn photos black and white. Shade only the part that carries text.",
+        "section": "elevation"
+      },
+      {
+        "name": "The One Entrance Rule",
+        "body": "One entrance on load, the photo fading up as the name rises. After that, each section heading and album cover enters once as it scrolls in, and one thing moves by itself: the glitch on the album covers.",
+        "section": "components"
       }
     ],
     "dos": [
-      "Do use brass (#c9a36a) for what a fan looks for first: dates, links and actions.",
-      "Do soften text by lowering bone's opacity, and keep it at 55% or higher.",
-      "Do separate things with 1px bone lines at 8 to 20% opacity.",
-      "Do keep album art and photographs clear of overlaid labels, apart from the caption on the bio photo.",
-      "Do make a lift on hover mean \"this is a link\".",
-      "Do give every animation a reduced-motion fallback that stops it completely."
+      "Do give a new section one flat colour from edge to edge, and set its text in night on colour or snow on night.",
+      "Do start every section with its heading, and put any explanation in a full sentence below it.",
+      "Do keep the dry, deadpan voice in headings, empty states and the 404 page.",
+      "Do put easy to use ahead of loud: plain labels, large targets, shows first.",
+      "Do give every band its own colour on the records.",
+      "Do load fonts through Astro's Fonts API and images through Astro's `<Image>` component.",
+      "Do keep photos and covers in their natural colour.",
+      "Do respect the reduced-motion setting in anything that moves."
     ],
     "donts": [
-      "Don't use metal cliches: blackletter type, skulls, blood red or grunge textures.",
-      "Don't add drop shadows or glow.",
-      "Don't add a light theme or light sections.",
-      "Don't use the glitch anywhere except his name in the hero and the album covers.",
-      "Don't set text smaller than 11px.",
-      "Don't bring in a second typeface."
+      "Don't put eyebrows, small spaced labels or section numbers above headings.",
+      "Don't use novelty, mixed-width or distorted lettering anywhere.",
+      "Don't let the site read as a Leprous page, in colour, imagery or order.",
+      "Don't use metal cliches: blackletter, skulls, blood red, grunge textures or anonymous black and white.",
+      "Don't use the glitch, or anything else that moves by itself, outside the album covers.",
+      "Don't set snow text on ember, blue, magenta or maple.",
+      "Don't add shadows, blur, rounded corners or cards.",
+      "Don't place text or badges on album covers."
     ]
   },
   "designMdFingerprint": {
     "algorithm": "sha256",
     "normalization": "lf-v1",
-    "digest": "a5e5e08a85c23c21bd79a9a41d8c99106dce72b24c4637ed46fcea69b0367aaf"
+    "digest": "52e5f85b6822988f4a9eb81cd4a8a6ab96278d648670b396ee782ffb7b8fdc29"
   }
 }

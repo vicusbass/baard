@@ -1,5 +1,5 @@
 ---
-import '@fontsource-variable/space-grotesk';
+import { Font } from 'astro:assets';
 import 'lenis/dist/lenis.css';
 import '../styles/global.css';
 
@@ -27,6 +27,8 @@ const ogImageURL = new URL(ogImage, Astro.site);
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
+    <Font cssVariable="--font-league-gothic" preload />
+    <Font cssVariable="--font-schibsted" preload={[{ subset: 'latin' }]} />
     <meta name="description" content={description} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     {/* Keep the site out of search results until launch, then remove. */}
@@ -47,13 +49,13 @@ const ogImageURL = new URL(ogImage, Astro.site);
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageURL} />
     <meta name="twitter:image:alt" content={ogImageAlt} />
-    <meta name="theme-color" content="#151311" />
+    <meta name="theme-color" content="#0b0f12" />
     <meta name="generator" content={Astro.generator} />
   </head>
-  <body class="bg-ink font-sans text-bone antialiased">
+  <body class="bg-night font-sans text-body leading-[1.55] text-snow antialiased">
     <a
       href="#main"
-      class="sr-only z-60 rounded-[2px] bg-brass text-sm font-semibold text-ink focus:not-sr-only focus:fixed focus:px-5 focus:py-3 focus:top-3 focus:left-3"
+      class="sr-only z-60 bg-ember font-bold text-night focus:not-sr-only focus:fixed focus:px-5 focus:py-3 focus:top-3 focus:left-3"
     >
       Skip to content
     </a>
@@ -63,20 +65,41 @@ const ogImageURL = new URL(ogImage, Astro.site);
 
 <script>
   import Lenis from 'lenis';
-  import Snap from 'lenis/snap';
+  import { easeOut, onEntrance } from '../lib/entrance';
 
-  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const lenis = new Lenis({ autoRaf: true, anchors: true });
-    window.__lenis = lenis;
+  // Smooth scrolling follows the reduced-motion setting, even when it changes mid-visit.
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const sync = () => {
+    window.__lenis?.destroy();
+    window.__lenis = reduced.matches
+      ? undefined
+      : new Lenis({ autoRaf: true, anchors: true });
+  };
+  sync();
+  reduced.addEventListener('change', sync);
 
-    // Gentle magnet: when scrolling settles near the top of a section, ease onto it.
-    const snap = new Snap(lenis, {
-      type: 'proximity',
-      distanceThreshold: '20%',
-      duration: 0.9,
+  // Section headings come up from the floor like his name, one word after the other.
+  onEntrance(document.querySelectorAll<HTMLElement>('h2.heading'), async (heading) => {
+    const text = heading.textContent!.trim();
+    const words = text.split(/\s+/).map((word) => {
+      const span = document.createElement('span');
+      span.className = 'inline-block';
+      span.textContent = word;
+      return span;
     });
-    for (const section of document.querySelectorAll<HTMLElement>('main > section')) {
-      snap.addElement(section, { align: 'start' });
-    }
-  }
+    heading.replaceChildren(...words.flatMap((word) => [word, ' ']));
+    delete heading.dataset.waiting;
+    const step = Math.min(90, 450 / words.length);
+    const rises = words.map((word, i) =>
+      word.animate(
+        [
+          { clipPath: 'inset(0 0 100%)', transform: 'translateY(60%)' },
+          { clipPath: 'inset(-10% 0 -10%)', transform: 'none' },
+        ],
+        { duration: 700, delay: i * step, easing: easeOut, fill: 'backwards' },
+      ),
+    );
+    await Promise.allSettled(rises.map((rise) => rise.finished));
+    heading.textContent = text;
+  });
 </script>

@@ -1,10 +1,10 @@
 ---
-import Footer from '../components/Footer.astro';
+import Contact from '../components/Contact.astro';
 import Nav from '../components/Nav.astro';
 import ShowRow from '../components/ShowRow.astro';
 import { shows } from '../data';
 import Layout from '../layouts/Layout.astro';
-import { isPast } from '../lib/shows';
+import { groupByYear, isPast } from '../lib/shows';
 
 // Every show is rendered, newest first. Those still to come stay hidden until the script
 // below finds they have finished, so the page is right even when the build is old.
@@ -15,44 +15,41 @@ const rows = shows
 ---
 
 <Layout
-  title="Past shows — Baard Kolstad"
+  title="Past shows, Baard Kolstad"
   description="Past concerts and drum clinics by Baard Kolstad, drummer for Leprous, Rendezvous Point and ICS Vortex."
 >
   <Nav />
-  <main id="main" tabindex="-1" class="outline-none min-h-[70svh] pt-10">
-    <div class="section-shell">
-      <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-        <h1 class="m-0 text-[clamp(26px,4vw,40px)] font-bold tracking-[-.01em]">Past shows</h1>
-        <a
-          href="/#tour"
-          class="inline-flex min-h-11 items-center text-sm font-semibold text-brass underline decoration-brass/40 underline-offset-4 transition-colors hover:decoration-brass"
-        >
-          Upcoming dates
-        </a>
-      </div>
+  <main id="main" tabindex="-1" class="min-h-[80svh] bg-ember pt-16 text-night outline-none">
+    <div class="field shell">
+      <h1 class="heading m-0">Past shows.</h1>
+      <a href="/#tour" class="link mt-3">Upcoming dates</a>
 
-      <ul data-past class="m-0 mt-5 flex list-none flex-col p-0">
-        {rows.map((show) => <ShowRow {...show} />)}
-      </ul>
-      <p
-        data-past-empty
-        hidden={rows.some(({ hidden }) => !hidden)}
-        class="mt-5 text-base text-bone/65"
-      >
+      <div class="mt-[clamp(28px,4vw,52px)]">
+        {groupByYear(rows).map(([year, list]) => (
+          <div data-year hidden={list.every(({ hidden }) => hidden)} class="mb-12">
+            <h2 class="m-0 pb-3 text-lead leading-none font-bold">{year}</h2>
+            <ul class="m-0 list-none border-b-2 p-0">
+              {list.map((show) => <ShowRow {...show} past />)}
+            </ul>
+          </div>
+        ))}
+      </div>
+      <p data-past-empty hidden={rows.some(({ hidden }) => !hidden)} class="m-0 text-lead">
         No past shows yet.
       </p>
     </div>
   </main>
-  <Footer />
+  <Contact />
 </Layout>
 
 <script>
   import { isPast } from '../lib/shows';
 
   const now = Date.now();
-  for (const row of document.querySelectorAll<HTMLElement>('[data-past] > [hidden]')) {
+  for (const row of document.querySelectorAll<HTMLElement>('[data-show-end][hidden]')) {
     if (!isPast(row.dataset.showEnd!, now)) continue;
     row.hidden = false;
+    row.closest<HTMLElement>('[data-year]')!.hidden = false;
     document.querySelector<HTMLElement>('[data-past-empty]')!.hidden = true;
   }
 </script>

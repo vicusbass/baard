@@ -1,0 +1,20 @@
+---
+import Contact from '../components/Contact.astro';
+import Nav from '../components/Nav.astro';
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Page not found, Baard Kolstad" description="This page does not exist.">
+  <Nav />
+  <main id="main" tabindex="-1" class="flex min-h-[80svh] items-center bg-ember pt-16 text-night outline-none">
+    <div class="field shell w-full">
+      <h1 class="heading m-0">Missed that one.</h1>
+      <p class="mt-5 mb-8 text-lead leading-[1.35]">There is no page at this address. He rarely misses, so blame the link.</p>
+      <div class="flex flex-wrap gap-3">
+        <a href="/#tour" class="btn bg-night text-snow hover:bg-snow hover:text-night">Tour dates</a>
+        <a href="/" class="btn border-night hover:bg-night hover:text-snow">Home page</a>
+      </div>
+    </div>
+  </main>
+  <Contact />
+</Layout>

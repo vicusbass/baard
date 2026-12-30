@@ -1,11 +1,12 @@
 const DAY_MS = 86_400_000;
 const HOUR_MS = 3_600_000;
 
-const dayFormat = new Intl.DateTimeFormat('en-US', {
+const dayFormat = new Intl.DateTimeFormat('en-GB', {
+  day: 'numeric',
   month: 'short',
-  day: '2-digit',
   timeZone: 'UTC',
 });
+const weekdayFormat = new Intl.DateTimeFormat('en-GB', { weekday: 'long', timeZone: 'UTC' });
 
 /** Parses a YYYY-MM-DD calendar date, throwing on typos so a bad show fails the build. */
 export function parseShowDate(date: string): number {
@@ -23,5 +24,19 @@ export function isPast(date: string, now: number): boolean {
 }
 
 export function formatShowDay(date: string): string {
-  return dayFormat.format(parseShowDate(date)).toUpperCase();
+  return dayFormat.format(parseShowDate(date)).replace('Sept', 'Sep');
+}
+
+export function formatShowWeekday(date: string): string {
+  return weekdayFormat.format(parseShowDate(date));
+}
+
+/** Groups shows by year, keeping the order they arrive in. */
+export function groupByYear<T extends { date: string }>(shows: T[]): [string, T[]][] {
+  const years = new Map<string, T[]>();
+  for (const show of shows) {
+    const year = show.date.slice(0, 4);
+    years.set(year, [...(years.get(year) ?? []), show]);
+  }
+  return [...years];
 }

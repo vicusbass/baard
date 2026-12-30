@@ -1,87 +1,356 @@
 ---
-interface GearCard {
-  name: string;
-  tag: string;
+import { Image } from 'astro:assets';
+import front from '../assets/kit/front.jpg';
+import hits from '../assets/kit/hits.json';
+import seat from '../assets/kit/seat.jpg';
+import turn from '../assets/kit/turn.mp4';
+import turnBack from '../assets/kit/turn-back.mp4';
+import { findAims } from '../lib/kit-targets';
+
+interface Group {
+  kind: 'drum' | 'snare' | 'cymbal';
+  title: string;
   blurb: string;
-  chips?: string[];
-  rows?: { name: string; value: string }[];
+  /** `ids` are the pieces on the kit above, as named in blender/kit.py. */
+  pieces: { name: string; size: string; ids: string[] }[];
 }
 
-const cards: GearCard[] = [
+const groups: Group[] = [
   {
-    name: 'Pearl Masters Maple Gum',
-    tag: 'KIT',
-    blurb:
-      'Maple and gumwood — full-bodied lows, smooth top end. Warm shells, played anything but warmly.',
-    chips: ['22×16 kick', '10×8', '12×9', '13×10', '16×16', '18×16'],
-  },
-  {
-    name: 'Three snare voices',
-    tag: 'SNARES',
-    blurb:
-      'One for the whisper, one for the punch, one for the crack. Every dynamic shade covered.',
-    rows: [
-      { name: 'Sensitone Maple', value: '14×5' },
-      { name: 'Reference Brass', value: '14×6.5' },
-      { name: 'Brass Piccolo', value: '13×3' },
+    kind: 'drum',
+    title: 'Pearl Masters Maple Gum',
+    blurb: 'Maple and gumwood. Warm shells, played anything but warmly.',
+    pieces: [
+      { name: 'Kick', size: '22×16', ids: ['kick'] },
+      { name: 'Tom', size: '10×8', ids: ['tom-10'] },
+      { name: 'Tom', size: '12×9', ids: ['tom-12'] },
+      { name: 'Tom', size: '13×10', ids: ['tom-13'] },
+      { name: 'Floor tom', size: '16×16', ids: ['floor-16'] },
+      { name: 'Floor tom', size: '18×16', ids: ['floor-18'] },
     ],
   },
   {
-    name: 'Sabian HHX + AAX',
-    tag: 'CYMBALS',
-    blurb:
-      'Dark, complex HHX tones with AAX cut — atmospheric textures to explosive accents, in a heartbeat.',
-    rows: [
-      { name: 'HHX Complex Ride', value: '21"' },
-      { name: 'HHX Legacy Hats', value: '14"' },
-      { name: 'Crashes, chinas, ozones, splashes', value: '10–19"' },
+    kind: 'snare',
+    title: 'Three snare voices',
+    blurb: 'One for the whisper, one for the punch, one for the crack.',
+    pieces: [
+      { name: 'Reference Brass', size: '14×6.5', ids: ['snare-brass'] },
+      { name: 'Sensitone Maple', size: '14×5', ids: ['snare-maple'] },
+      { name: 'Brass Piccolo', size: '13×3', ids: ['snare-piccolo'] },
+    ],
+  },
+  {
+    kind: 'cymbal',
+    title: 'Sabian HHX and AAX',
+    blurb: 'Dark HHX, bright AAX. From atmosphere to explosion in a heartbeat.',
+    pieces: [
+      { name: 'HHX Complex Ride', size: '21"', ids: ['ride'] },
+      { name: 'HHX Legacy Hats', size: '14"', ids: ['hi-hat'] },
+      { name: 'HHX Complex Thin Crash', size: '18"', ids: ['crash'] },
+      { name: 'HHX Complex O-Zone Crash', size: '17"', ids: ['ozone'] },
+      { name: 'AAX Chinese, AAX Splash on top', size: '16" + 12"', ids: ['stack'] },
+      { name: 'AAX O-Zone Splash', size: '10"', ids: ['splash-ozone'] },
+      { name: 'Prototype China', size: '19"', ids: ['china'] },
+      { name: 'HHX Evolution, with holes', size: 'about 18"', ids: ['ozone-dark'] },
     ],
   },
 ];
+
+const labels: Record<string, string> = {
+  kick: 'Kick',
+  'tom-10': '10 inch tom',
+  'tom-12': '12 inch tom',
+  'tom-13': '13 inch tom',
+  'floor-16': '16 inch floor tom',
+  'floor-18': '18 inch floor tom',
+  'snare-brass': 'Main snare',
+  'snare-maple': 'Side snare',
+  'snare-piccolo': 'Piccolo snare',
+  'hi-hat': 'Hi-hat',
+  ride: 'Ride cymbal',
+  crash: 'Crash cymbal',
+  stack: 'China and splash stack',
+  'splash-ozone': 'Splash cymbal with holes',
+  ozone: 'Crash cymbal with holes',
+  'ozone-dark': 'Dark cymbal with holes',
+  china: 'China cymbal',
+};
+
+const views = [
+  {
+    name: 'seat',
+    image: seat,
+    alt: 'The kit in the studio, seen from above his empty seat, rebuilt in 3D',
+  },
+  {
+    name: 'front',
+    image: front,
+    alt: 'The kit from the front, with blue light tubes on the studio wall behind it',
+  },
+] as const;
+const sizes = '(min-width: 880px) min(100vw, 178vh), min(136vw, 880px)';
 ---
 
-<section id="gear" class="section-shell">
-  <div data-reveal class="mb-7 flex flex-wrap items-baseline justify-between gap-3">
-    <div>
-      <p class="eyebrow mb-3.5">GEAR</p>
-      <h2 class="m-0 text-[clamp(26px,4vw,40px)] font-bold tracking-[-.01em]">The toolbox.</h2>
-    </div>
-    <div class="text-xs text-bone/60">As played on the Drumeo session, 2025</div>
+<section id="gear" class="field bg-night">
+  <div class="shell">
+    <h2 class="heading m-0">The toolbox.</h2>
+    <p class="mt-4 mb-0 max-w-[46ch] text-lead leading-[1.35] text-balance">
+      Take his seat and hit something. This is the kit from his 2025 Drumeo session, rebuilt in 3D, with the sound of his own hits.
+    </p>
   </div>
 
-  <div class="grid grid-cols-1 gap-3.5 min-[640px]:grid-cols-2 min-[964px]:grid-cols-3">
-    {cards.map(({ name, tag, blurb, chips, rows }) => (
-      <div
-        data-reveal
-        class="rounded-md border border-bone/14 bg-bone/2 p-[clamp(20px,3vw,28px)] transition-colors duration-[.25s] hover:border-brass min-[640px]:max-[963px]:last:col-span-2"
-      >
-        <div class="flex items-baseline justify-between gap-2.5">
-          <h3 class="m-0 text-base font-semibold">{name}</h3>
-          <span class="flex-none text-[11px] tracking-[.14em] text-brass">{tag}</span>
+  <div class="room mt-[clamp(20px,3vw,40px)]">
+    <div class="stage" data-view="seat">
+      {views.map(({ name, image, alt }) => (
+        <div class="view" data-for={name} data-aims={JSON.stringify(findAims(hits[name]))}>
+          <Image src={image} alt={alt} widths={[1000, 1500, 2000, 2800]} sizes={sizes} class="block w-full" />
+          <svg viewBox="0 0 1600 900" class="absolute inset-0 h-full w-full">
+            {hits[name].map(({ id, points }) => (
+              <polygon role="button" tabindex="0" aria-label={labels[id]} data-hit={id} points={points} />
+            ))}
+          </svg>
         </div>
-        <p class="mt-3 mb-0 text-sm leading-[1.7] text-bone/65">{blurb}</p>
+      ))}
+      <video data-to="front" src={turn} muted playsinline preload="none" aria-hidden="true"></video>
+      <video data-to="seat" src={turnBack} muted playsinline preload="none" aria-hidden="true"></video>
+    </div>
+  </div>
 
-        {chips && (
-          <div class="mt-4 flex flex-wrap gap-1.5">
-            {chips.map((chip) => (
-              <span class="rounded-[2px] border border-bone/15 px-2.5 py-[5px] text-[11px] text-bone/75">
-                {chip}
-              </span>
-            ))}
-          </div>
-        )}
+  <div class="shell">
+    <button type="button" id="turn-kit" class="btn mx-auto mt-6 flex border-snow text-snow hover:bg-snow hover:text-night" hidden>
+      See it from the front
+    </button>
 
-        {rows && (
-          <div class="mt-4 flex flex-col gap-2 text-xs text-bone/75">
-            {rows.map(({ name: rowName, value }) => (
-              <div class="flex justify-between gap-2.5 border-b border-bone/10 pb-2 last:border-b-0 last:pb-0">
-                <span>{rowName}</span>
-                <span class="text-bone/60">{value}</span>
-              </div>
+    <div class="mt-[clamp(48px,6vw,88px)] grid gap-x-[clamp(28px,4vw,64px)] gap-y-12 min-[900px]:grid-cols-3">
+      {groups.map(({ kind, title, blurb, pieces }) => (
+        <div>
+          <h3 class="m-0 text-lead leading-[1.2] font-bold">{title}</h3>
+          <p class="mt-1 mb-3 min-[900px]:min-h-[3lh]">
+            {blurb.split(/(?<=\.) /).map((sentence) => (
+              <><span class="inline-block">{sentence}</span>{' '}</>
             ))}
-          </div>
-        )}
-      </div>
-    ))}
+          </p>
+          <ul class="m-0 list-none p-0">
+            {pieces.map(({ name, size, ids }) => (
+              <li class:list={['part', kind]} data-parts={ids.join(' ')}>
+                <span>{name}</span>
+                <span class="whitespace-nowrap">{size}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
   </div>
 </section>
+
+<style>
+  /* Small screens crop the empty floor on both sides, so the whole kit fills the width. */
+  .room {
+    display: flex;
+    justify-content: center;
+    overflow: clip;
+  }
+
+  .stage {
+    position: relative;
+    flex: none;
+    width: min(136%, max(min(100%, (100svh - 64px) * 16 / 9), min(880px, 100svh * 16 / 9)));
+    aspect-ratio: 16 / 9;
+  }
+
+  /* The kit stands slightly right of the middle of the picture. */
+  @media (max-width: 879px) {
+    .stage {
+      translate: -1.5%;
+    }
+  }
+
+  svg {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* The studio floor runs past the picture, so all four edges fade into the page. */
+  .view,
+  video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    mask-image:
+      linear-gradient(to right, transparent, #000 14%, #000 86%, transparent),
+      linear-gradient(to bottom, transparent, #000 9%, #000 91%, transparent);
+    mask-composite: intersect;
+  }
+
+  video,
+  .stage[data-view="seat"] .view[data-for="front"],
+  .stage[data-view="front"] .view[data-for="seat"] {
+    visibility: hidden;
+  }
+
+  .stage[data-turning="front"] video[data-to="front"],
+  .stage[data-turning="seat"] video[data-to="seat"] {
+    visibility: visible;
+  }
+
+  .stage[data-turning] .view {
+    visibility: hidden;
+  }
+
+  polygon {
+    cursor: pointer;
+    fill: var(--color-ember);
+    fill-opacity: 0;
+    outline: none;
+    stroke: transparent;
+    stroke-linejoin: round;
+    stroke-width: 5;
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: stroke 0.15s;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  polygon.on {
+    stroke: var(--color-ember);
+  }
+
+  polygon:focus-visible {
+    stroke: var(--color-snow);
+  }
+
+  @media (hover: hover) {
+    polygon:hover {
+      stroke: var(--color-ember);
+    }
+  }
+
+  .drum {
+    --paint: var(--color-maple);
+  }
+
+  .snare {
+    --paint: var(--color-snow);
+  }
+
+  .cymbal {
+    --paint: var(--color-tube);
+  }
+
+  .part {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    border-top: 2px solid var(--paint);
+    padding-block: 9px;
+  }
+
+  .part.on {
+    color: var(--color-ember);
+  }
+</style>
+
+<script>
+  import { hit, prepare, wake } from '../lib/kit-sound';
+  import { pickTarget } from '../lib/kit-targets';
+
+  const stage = document.querySelector<HTMLElement>('.stage')!;
+  const button = document.querySelector<HTMLButtonElement>('#turn-kit')!;
+  const drums = stage.querySelectorAll<SVGPolygonElement>('[data-hit]');
+  const parts = document.querySelectorAll<HTMLElement>('[data-parts]');
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  const cymbals = /ride|crash|ozone|stack|china/;
+  const strike = (drum: SVGPolygonElement) => {
+    const id = drum.dataset.hit!;
+    hit(id);
+    const rings = cymbals.test(id);
+    drum.animate(
+      [
+        { fillOpacity: 0.6, transform: calm.matches ? 'none' : 'scale(1.035)' },
+        { fillOpacity: 0, transform: 'none' },
+      ],
+      { duration: rings ? 900 : 280, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' },
+    );
+  };
+
+  // On press, not on release: a drum that answers late feels broken.
+  for (const view of stage.querySelectorAll<HTMLElement>('.view')) {
+    const aims = JSON.parse(view.dataset.aims!);
+    view.addEventListener('pointerdown', (event) => {
+      if (event.button !== 0) return;
+      let id = (event.target as Element).closest<SVGPolygonElement>('[data-hit]')?.dataset.hit;
+      if (event.pointerType === 'touch') {
+        const { left, top, width } = view.getBoundingClientRect();
+        const scale = 1600 / width;
+        id = pickTarget(aims, (event.clientX - left) * scale, (event.clientY - top) * scale, id, 20 * scale);
+      }
+      const drum = id && view.querySelector<SVGPolygonElement>(`[data-hit="${id}"]`);
+      if (drum) strike(drum);
+    });
+  }
+
+  for (const drum of drums) {
+    drum.addEventListener('keydown', (event) => {
+      if (event.repeat || (event.key !== 'Enter' && event.key !== ' ')) return;
+      event.preventDefault();
+      strike(drum);
+    });
+    // Screen readers send a click without a press.
+    drum.addEventListener('click', (event) => {
+      if (event.detail === 0) strike(drum);
+    });
+    const light = (on: boolean) => {
+      for (const part of parts) {
+        if (part.dataset.parts!.split(' ').includes(drum.dataset.hit!)) part.classList.toggle('on', on);
+      }
+    };
+    drum.addEventListener('pointerenter', () => light(true));
+    drum.addEventListener('pointerleave', () => light(false));
+  }
+  // Touch screens unlock sound when the finger lifts.
+  stage.addEventListener('pointerup', wake);
+
+  for (const part of parts) {
+    const ids = part.dataset.parts!.split(' ');
+    const light = (on: boolean) => {
+      for (const drum of drums) if (ids.includes(drum.dataset.hit!)) drum.classList.toggle('on', on);
+    };
+    part.addEventListener('pointerenter', () => light(true));
+    part.addEventListener('pointerleave', () => light(false));
+  }
+
+  // Load the sounds and the turn shortly before the kit scrolls into view.
+  new IntersectionObserver(
+    (entries, observer) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      observer.disconnect();
+      prepare();
+      if (calm.matches) return;
+      for (const video of stage.querySelectorAll('video')) video.preload = 'auto';
+    },
+    { rootMargin: '600px 0px' },
+  ).observe(stage);
+
+  button.hidden = false;
+  button.addEventListener('click', async () => {
+    if (stage.dataset.turning) return;
+    const to = stage.dataset.view === 'seat' ? 'front' : 'seat';
+    const arrive = () => {
+      stage.dataset.view = to;
+      delete stage.dataset.turning;
+      button.textContent = to === 'seat' ? 'See it from the front' : 'Back to his seat';
+    };
+    if (calm.matches) return arrive();
+    const video = stage.querySelector<HTMLVideoElement>(`video[data-to="${to}"]`)!;
+    video.currentTime = 0;
+    video.onended = arrive;
+    try {
+      await video.play();
+      stage.dataset.turning = to;
+    } catch {
+      arrive();
+    }
+  });
+</script>
