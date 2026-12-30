@@ -1,262 +1,283 @@
 ---
 name: Baard Kolstad
-description: A dim studio where only the cymbals catch light.
+description: Whole sections in one flat colour, one tall plain typeface, and a drummer with the lights left on.
 colors:
-  ink: "#151311"
-  bone: "#e9e4dc"
-  brass: "#c9a36a"
+  night: "#0b0f12"
+  snow: "#f5f9fb"
+  ember: "#ff6a2b"
+  tube: "#a3d5ff"
+  magenta: "#ff52b9"
+  maple: "#dba468"
 typography:
   display:
-    fontFamily: "Space Grotesk Variable, Space Grotesk, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "clamp(52px, 11vw, 124px)"
-    fontWeight: 700
-    lineHeight: 0.94
-    letterSpacing: "-0.015em"
-  headline:
-    fontFamily: "Space Grotesk Variable, Space Grotesk, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "clamp(26px, 4vw, 40px)"
-    fontWeight: 700
-    letterSpacing: "-0.01em"
-  title:
-    fontFamily: "Space Grotesk Variable, Space Grotesk, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "16px"
-    fontWeight: 600
+    fontFamily: "League Gothic, sans-serif"
+    fontSize: "22.4cqi"
+    fontWeight: 400
+    lineHeight: 0.8
+  heading:
+    fontFamily: "League Gothic, sans-serif"
+    fontSize: "clamp(3.25rem, 1.9rem + 5.8vw, 7rem)"
+    fontWeight: 400
+    lineHeight: 0.9
+  date:
+    fontFamily: "League Gothic, sans-serif"
+    fontSize: "clamp(2.5rem, 1.7rem + 2.8vw, 4.25rem)"
+    fontWeight: 400
+    lineHeight: 0.86
+  lead:
+    fontFamily: "Schibsted Grotesk, system-ui, sans-serif"
+    fontSize: "clamp(1.25rem, 1.05rem + 0.8vw, 1.625rem)"
+    fontWeight: 400
+    lineHeight: 1.35
   body:
-    fontFamily: "Space Grotesk Variable, Space Grotesk, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "16px"
+    fontFamily: "Schibsted Grotesk, system-ui, sans-serif"
+    fontSize: "1.125rem"
     fontWeight: 400
-    lineHeight: 1.75
-  body-small:
-    fontFamily: "Space Grotesk Variable, Space Grotesk, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "14px"
-    fontWeight: 400
-    lineHeight: 1.7
+    lineHeight: 1.55
   button:
-    fontFamily: "Space Grotesk Variable, Space Grotesk, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "12px"
-    letterSpacing: "0.18em"
-  label:
-    fontFamily: "Space Grotesk Variable, Space Grotesk, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "11px"
-    letterSpacing: "0.1em"
-  eyebrow:
-    fontFamily: "Space Grotesk Variable, Space Grotesk, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "11px"
-    letterSpacing: "0.32em"
-rounded:
-  tight: "2px"
-  image: "4px"
-  card: "6px"
-  full: "9999px"
+    fontFamily: "Schibsted Grotesk, system-ui, sans-serif"
+    fontSize: "1.125rem"
+    fontWeight: 750
+    lineHeight: 1.2
+  small:
+    fontFamily: "Schibsted Grotesk, system-ui, sans-serif"
+    fontSize: "0.9375rem"
+    fontWeight: 400
+    lineHeight: 1.35
 spacing:
-  page-inline: "clamp(20px, 5vw, 56px)"
-  section-top: "clamp(64px, 10vw, 120px)"
-  card-padding: "clamp(20px, 3vw, 28px)"
-  row-block: "clamp(16px, 2.5vw, 22px)"
-  grid-gap: "14px"
+  shell-inline: "clamp(20px, 4vw, 48px)"
+  field-block: "clamp(64px, 9vw, 128px)"
 components:
-  button-solid:
-    backgroundColor: "{colors.brass}"
-    textColor: "{colors.ink}"
+  button-ember:
+    backgroundColor: "{colors.ember}"
+    textColor: "{colors.night}"
     typography: "{typography.button}"
-    rounded: "{rounded.tight}"
-    padding: "14px 24px"
+    padding: "12px 28px"
+    height: "56px"
+  button-ember-hover:
+    backgroundColor: "{colors.snow}"
+    textColor: "{colors.night}"
+  button-night:
+    backgroundColor: "{colors.night}"
+    textColor: "{colors.snow}"
+    typography: "{typography.button}"
+    padding: "12px 28px"
+    height: "56px"
+  button-night-hover:
+    backgroundColor: "{colors.snow}"
+    textColor: "{colors.night}"
   button-outline:
-    textColor: "{colors.brass}"
+    textColor: "{colors.night}"
     typography: "{typography.button}"
-    rounded: "{rounded.tight}"
-    padding: "13px 22px"
+    padding: "12px 28px"
+    height: "56px"
   button-outline-hover:
-    backgroundColor: "{colors.brass}"
-    textColor: "{colors.ink}"
-  social-button:
-    textColor: "{colors.bone}"
-    rounded: "{rounded.full}"
-    size: "44px"
-  social-button-hover:
-    backgroundColor: "{colors.brass}"
-    textColor: "{colors.ink}"
-  gear-card:
-    rounded: "{rounded.card}"
-    padding: "{spacing.card-padding}"
-  tag:
-    typography: "{typography.label}"
-    rounded: "{rounded.tight}"
-    padding: "5px 10px"
+    backgroundColor: "{colors.night}"
+    textColor: "{colors.snow}"
+  show-row:
+    backgroundColor: "{colors.ember}"
+    textColor: "{colors.night}"
+  show-row-hover:
+    backgroundColor: "{colors.night}"
+    textColor: "{colors.snow}"
 ---
 
 # Design System: Baard Kolstad
 
 ## Overview
 
-**Creative North Star: "Brass in a Dark Room"**
+**Creative North Star: "House Lights On"**
 
-The site is a dim studio seen from just behind the glass. The room is near-black and slightly warm, the text is the soft off-white of a drumhead, and brass is the cymbal edge that catches the light. The photograph of Baard behind the kit sets all three colors, and the interface borrows them.
+This is the familiar band-site layout, played by one particular drummer. It opens on a full-width photo, a huge name and a tour button, because fans already know how to use that. The character comes from what follows: whole sections in flat ember orange, light-tube blue and magenta, colours found in his photo and on his record covers.
 
-Everything around the music stays quiet. Surfaces are flat, lines are hairlines, and one typeface does all the talking. That stillness gives the photograph, the album art and the dates room, and it lets dry one-line headings land without help.
+The lettering is tall, plain and uppercase. Size gives it force, not effects. The copy does the joking, so the design keeps a straight face: "Coming to hit things near you." is set exactly like a serious headline. When being loud and being easy to use pull apart, easy to use wins.
 
-The calm breaks in one way only: a glitch, like a bad video feed, that briefly hits his name and the album covers. It is the signature effect, and it stays in those two places. The site also rejects the look its genre invites: no blackletter, skulls, blood red or grunge.
+The site is about the drummer, not one of his bands, so each band has its own colour on the records and no band's look sets the tone. It rejects the standard metal page: black and white anonymity, blackletter, skulls, blood red and grunge.
 
 **Key Characteristics:**
 
-- Near-black, warm, always dark
-- Brass for dates, labels, links and actions
-- One typeface, from 11px labels to a 124px name
-- Flat surfaces separated by hairlines
-- Real photography and real album art, never decoration
-- One signature glitch, in two places
+- Full-width sections, each a flat field of one colour
+- One tall uppercase typeface for the name, headings and dates; one grotesk for reading
+- Square corners, solid buttons, 2px rules, no shadows
+- Photos and covers in their natural colour
+- Dry, deadpan headings with nothing above them
+- One entrance: his name rises once on load
 
 ## Colors
 
-A warm, nearly monochrome room with a single metallic accent.
+A cool near-black and near-white, broken up by three saturated colours used at full strength over whole sections.
 
 ### Primary
 
-- **Cymbal Brass** (#c9a36a): dates, stat figures, section labels, gear and clinic tags, the contact link, focus outlines and text selection. It fills a shape only on the solid button, and on the outline and social buttons on hover. Faint tints mark a hovered show row (6%) and the contact panel (a 7% to 0% gradient).
+- **Ember** (#ff6a2b): the shows colour. It fills the tour section, the past shows page and the 404 page. On night it marks the main action ("Tour dates", "Play"), the current menu item, a highlighted drum and Leprous on the records.
+
+### Secondary
+
+- **Light-Tube Blue** (#a3d5ff): fills the bio. It also marks cymbals in the parts list and Borknagar on the records.
+
+### Tertiary
+
+- **Magenta** (#ff52b9): fills the clinic, contact and footer section that ends every page. It also marks Rendezvous Point on the records.
+- **Maple** (#dba468): the rules in the drum parts list and the bar under ICS Vortex in the hero. It is a material colour, not a section colour.
 
 ### Neutral
 
-- **Studio Ink** (#151311): the page background, the text color on brass, and the base for the header (70%), the phone menu (97%) and the hero gradient.
-- **Drumhead Bone** (#e9e4dc): headings and primary text at full strength. Every softer text and line color is bone at lower opacity.
-
-| Bone opacity | Use |
-|---|---|
-| 80% | Body text, links at rest |
-| 60 to 65% | Card text, captions, cities, years, band names |
-| 55% | Stat labels, the lowest in use for text |
-| 8 to 20% | Hairline borders and dividers |
-| 2% | Gear card fill |
-
-Brass is the only accent in use today. The glitch flashes a cool blue (rgba(127, 180, 230, 0.8)) for a fraction of a second; that blue appears nowhere else.
+- **Studio Night** (#0b0f12): the page background, the header, the watch, records and gear sections, all text on a coloured field, and solid buttons on colour.
+- **Snow** (#f5f9fb): text on night, snare drums in the parts list, and the hover fill for solid buttons. It is also the colour for any band without its own.
 
 ### Named Rules
 
-**The Bone Opacity Rule.** Softer text is bone at lower opacity, never a separate grey. Do not go below 55% for text: 50% measures about 4.4:1 on ink and fails the 4.5:1 contrast standard.
+**The Whole Field Rule.** Colour covers a full-width section edge to edge, or it marks one specific thing. No gradients, tints or coloured cards inside a section. The only gradient is the shade under the hero text.
 
-**The Lights Stay Down Rule.** The site is always dark. There is no light theme and no light section.
+**The Night on Colour Rule.** Text on ember, blue, magenta or maple is always night. Snow on ember or magenta is below 3:1 and fails.
+
+**The Every Band Its Own Colour Rule.** On the records, the band colour sets the band line, the bar under the tile and the hover fill. A new band gets its own colour or snow, never another band's. Order the albums so no single band owns the first row.
 
 ## Typography
 
-**Display, Body and Label Font:** Space Grotesk Variable (with ui-sans-serif, system-ui, sans-serif), self-hosted.
+**Display Font:** League Gothic (with sans-serif), weight 400, always uppercase
+**Body Font:** Schibsted Grotesk (with system-ui, sans-serif), weights 400 to 900
 
-**Character:** a geometric sans with slightly odd letterforms, which keeps large type from feeling corporate. Weight, size and letter spacing create the hierarchy; the family never changes.
+**Character:** League Gothic is tall, narrow and plain, so a few words fill a wide space without any tricks. Schibsted Grotesk is a sturdy news face that stays easy to read on saturated colour.
+
+Both fonts come through Astro's Fonts API: declared in `astro.config.mjs`, loaded with `<Font>` in `src/layouts/Layout.astro`, and mapped to `font-display` and `font-sans` in `src/styles/global.css`.
 
 ### Hierarchy
 
-- **Display** (700, clamp(52px, 11vw, 124px), 0.94): his name in the hero, one word per line. Used once.
-- **Headline** (700, clamp(26px, 4vw, 40px), -0.01em): one per section, and the past shows page title.
-- **Title** (600, 16px): gear card names. Venues run from 14 to 17px, album titles are 14px, and the contact and empty-state headings run from 17 to 21px.
-- **Body** (400, 16px, 1.75, or 1.7 on phones): the bio, at 80% bone.
-- **Body small** (400, 14px, 1.7): gear descriptions and supporting lines, at 65% bone.
-- **Button** (12px, 0.18em, capitals): both button styles. The solid button is weight 600, the outline button 400.
-- **Label** (11px, 0.1em to 0.14em, capitals): tags, band names and years.
-- **Eyebrow** (11px, 0.32em, brass capitals): the short label above each home page section heading. The past shows page does without one.
+- **Display** (400, 22.4cqi, 0.8): his name in the hero, sized to its container so it fills the width on one line. On screens up to 640px it breaks into two lines at 41cqi.
+- **Heading** (400, clamp(3.25rem, 1.9rem + 5.8vw, 7rem), 0.9): one per section, and the page title on inner pages. Balanced line breaks.
+- **Date** (400, clamp(2.5rem, 1.7rem + 2.8vw, 4.25rem), 0.86): the day in a show row. The same face sets the menu links on phones, the name in the header, the band names in the hero and the "700+" figure, which is no larger than a heading.
+- **Lead** (400 to 700, clamp(1.25rem, 1.05rem + 0.8vw, 1.625rem), 1.2 to 1.35): the line under a heading at regular weight; cities, years and gear group names in bold.
+- **Body** (400, 1.125rem, 1.55): running text, up to 62 characters wide. Menu links use the same size at 600.
+- **Button** (750, 1.125rem, 1.2): button labels in sentence case.
+- **Small** (400, 0.9375rem, 1.35): the band and year under an album. The smallest size on the site.
 
 ### Named Rules
 
-**The Eleven Pixel Rule.** Nothing is set smaller than 11px.
+**The Straight Face Rule.** Display lettering is plain League Gothic. No stretched, mixed-width, distorted or novelty letters, and no letter-by-letter effects. The joke is in the words.
 
-**The One Voice Rule.** Space Grotesk sets everything. Show contrast with weight, size and spacing, not a second typeface.
+**The Nothing Above the Heading Rule.** A section starts with its heading. No small spaced labels, eyebrows or numbers above it. If a section needs explaining, put a full sentence underneath.
+
+**The Two Voices Rule.** League Gothic is for the name, headings, dates and big figures. Everything else is Schibsted Grotesk in sentence case.
 
 ## Layout
 
-One centered column (1160px maximum, including side padding of clamp(20px, 5vw, 56px)) runs down the page. The hero is the exception: it fills the screen edge to edge, with its text at the bottom on the same column. The header also runs the full width.
+Each section is a full-width field with generous padding above and below (clamp(64px, 9vw, 128px)). Its content sits in a centered shell, 1360px wide at most including side padding (clamp(20px, 4vw, 48px)), and lines up on the left edge.
 
-Sections are separated by space alone (clamp(64px, 10vw, 120px) above each), with no background changes. A section opens with a headline on the left and, where useful, a short note on the right.
+The home page runs in the order fans need it: hero, shows, watch, records, bio, gear, contact. Coloured fields break up the night sections. Where two night sections meet, the second drops its top padding.
 
-Layouts change where the content needs it, not at device sizes:
+The hero fills the screen apart from a strip at the bottom, so the ember shows section is already in view. The photo keeps his face clear, and the name, bands and buttons sit on the floor of the picture.
 
 | Width | Change |
 |---|---|
-| 480 to 719px | The bio photo switches from a 4:5 crop to its full 3:2 frame |
-| 560px | Show tags and ticket links move from under the venue to the end of the row |
-| 600px | Albums go from two columns to as many 220px columns as fit |
-| 640px | Gear goes to two columns, with the third card filling its row |
-| 720px (`nav`) | The full menu replaces the drumstick menu button, and the bio goes to two columns |
-| 964px | Gear goes to three columns |
+| Up to 480px | The hero buttons stretch to share the row |
+| Up to 640px | His name breaks into two lines |
+| 720px | Show rows go from stacked to four columns, and the Play button moves onto the video poster |
+| 760px | Albums go from two columns to four |
+| 820px (`nav`) | The full menu replaces the menu button |
+| 900px | The bio puts the 700+ figure and the text side by side, under a full-width heading |
+| 880px | Below this the playable kit keeps its size and scrolls sideways, so every drum stays big enough to hit |
 
-Everything fits without sideways scrolling down to 280px.
+Phones held sideways get a shorter hero and a smaller one-line name, so the text stays off his face.
 
 ## Elevation & Depth
 
-There are no shadows. Depth comes from hairline borders, very faint tints and the photograph itself. The header, phone menu and photo caption blur what is behind them (12px, 10px and 4px) so text stays readable over the image.
+There are no shadows and no blur. Sections separate by colour, and rows separate by 2px rules. The header is solid night, not translucent.
 
-The hero gradient does the same job: it darkens the photo to 72% ink at 58% of its height, which keeps the band line readable over the drums.
+The one tonal layer is the hero shade: a gradient of night that starts at the bottom of the photo and fades out before the middle of a desktop screen. It darkens only the floor under the text, so the kit and his skin keep their colour.
 
 ### Named Rules
 
-**The Flat Room Rule.** No drop shadows and no glow, at rest or on hover. If something needs to stand apart, give it a hairline border or a faint tint.
+**The Flat Field Rule.** No drop shadows, glows, blurs or glass. If something must stand out, give it a solid fill.
+
+**The Lights On Rule.** Do not dim, tint or turn photos black and white. Shade only the part that carries text.
 
 ## Shapes
 
-Corners are tight and get slightly softer as things get larger: 2px on buttons, tags and size chips, 4px on photos and album covers, 6px on cards and the contact panel. Only the social buttons and the "ON TOUR" dot are fully round.
+Every corner is square: buttons, photos, covers and the video. Circles appear only where the real thing is round, as drums and cymbals drawn to scale.
 
-Borders are always 1px. Lists use a single line under each row, not boxes. The one drawn icon is the phone menu button: three drumsticks that cross into an X when opened.
+Lines are solid and take the text colour: 2px for rows, the footer and button outlines, 3px for focus, 4px under the current menu item and 6px under an album. The drawn icons are a play triangle and the drumstick menu button.
 
 ## Components
 
 ### Buttons
 
-Plain and precise, set in small, widely spaced capitals.
+Solid, square and hard to miss. All are at least 56px tall with 12px 28px padding, a 2px border and bold sentence-case labels.
 
-- **Solid:** brass fill, ink text, 2px corners, 14px 24px padding. Hover drops it to 85% opacity over 0.25s. Used for the contact action.
-- **Outline:** brass text with a 50% brass border, 13px 22px padding. Hover fills it with brass and turns the text ink. Used for "See tour dates".
-- **Social:** 44px circle with a 35% bone border and a two-letter label. Hover fills it with brass.
-- **Focus:** every control shares one outline: 2px brass, offset 3px.
+- **Ember:** ember fill, night text. The main action on the photo or on night. Hover turns the fill snow.
+- **Night:** night fill, snow text. The main action on a coloured field. Hover turns it snow with night text.
+- **Outline:** a 2px border in the text colour. The second action beside a solid one. Hover fills it. Over the photo it gets a 60% night fill so the label stays readable.
+- **Hover timing:** 0.15s colour change. Buttons do not move.
+- **Focus:** every control shares one outline: 3px, offset 4px, coloured to contrast with the section behind it. Snow on night, night on ember, tube and magenta.
 - **Disabled and error states:** none exist, because the site has no forms.
 
 ### Text links
 
-Weight 600 at 14px, underlined with a 4px offset. The underline is a faint 30 to 40% tint at rest and turns full brass on hover. Links are at least 44px tall to tap.
-
-### Tags and size chips
-
-- **Tags:** 11px capitals in a 1px border with 5px 10px padding. Band and solo tags use 60% bone with a 20% bone border; clinic tags use brass with a 50% brass border.
-- **Size chips:** the same shape in 75% bone, listing drum sizes.
-
-### Gear cards
-
-2% bone fill, 14% bone border and 6px corners, with a name on the left and a brass label on the right. The border turns brass on hover. They do not lift, because they are not links.
-
-### Album tiles
-
-A square cover with 4px corners and a 12% bone border, with the title and then the band and year below. Nothing sits on top of the artwork. The whole tile is one link: it rises 4px on hover and the title turns brass.
+Bold, with a 2px underline offset 5px that thickens to 4px on hover. Standalone links are at least 44px tall to tap. Links inside a paragraph are semibold with the same thickening underline.
 
 ### Show rows (signature)
 
-The date is the anchor: a fixed 76px column in brass, then the venue and city, then the tag and ticket link. Festivals add their last day under the first. Rows are divided by one hairline and take a 6% brass tint on hover. On the past shows page the dates fade to 65% bone and ticket links disappear.
+The date is the anchor, set large in League Gothic. Then come the city in bold with the venue below, the band and weekday as plain text, and a night "Tickets" button. Rows are split by 2px rules and grouped by year.
 
-### Contact panel
+A row with tickets is one large link: on hover the whole row turns night from edge to edge and the button turns ember. A row without tickets does not react. Festivals show their last day under the first. Past shows use the same rows without buttons. When there are no dates, a short dry line says so and links to where he can be followed.
 
-The one highlighted block on the page: a 35% brass border, 6px corners and a faint brass tint fading from left to right, with a short heading and line of text on the left and the solid button on the right.
+### Album tiles
+
+A square cover with nothing on top of it, then the title, the band and year, and a 6px bar in the band's colour. The whole tile links to Spotify. On hover or focus the tile fills with the band's colour, the text turns night and moves in slightly.
+
+### Playable kit (signature)
+
+His kit rebuilt in 3D in the Drumeo studio (`blender/kit.py`), seen from above his empty seat. Every drum and cymbal is a real button that plays a recording of his own playing and flashes ember; a button below turns the kit to the front and back. Sizes come from Drumeo's gear list, positions from the session footage. The studio floor runs past the picture, so all four edges fade into Studio Night. Pointing at a line in the parts list outlines the piece on the kit, and the other way round. With reduced motion the view changes without the turn.
+
+### Bands in the hero
+
+Each band he plays in, in League Gothic with a 6px bar in its colour: the same bar its albums carry.
+
+### Video
+
+A full-width poster with a solid ember "Play" block in the corner, or a full-width bar below it on phones. YouTube loads only after a press, and without JavaScript the link opens YouTube.
 
 ### Navigation
 
-A fixed header with "BK" on the left and small spaced capitals on the right, Contact in brass. Below 720px it becomes a full-screen menu with large bold links (clamp(34px, 9vw, 48px)). The page behind it cannot be scrolled or focused while it is open.
+A fixed solid night header with his full name in League Gothic on the left and plain links on the right. The current section gets a 4px ember bar. Below 820px, a button that says "Menu" opens a full-screen night menu with large League Gothic links; its icon is three drumsticks that cross into an X. The page behind cannot be scrolled or focused while it is open.
 
-### Motion (signature)
+### Contact and footer
 
-- **Entrance:** his name rises letter by letter as the photo settles from 106% to 100% scale. Below the hero, blocks fade up 22px and album tiles pop in with a slight tilt, once each.
-- **Glitch:** one album cover at random flickers for 0.55s every 1.2 to 3 seconds, and his name for 0.5s every 4 to 8 seconds.
-- **Hover:** 0.25s color changes. Only album tiles move.
-- **Reduced motion:** the scroll entrances, glitches and smooth scrolling never start, and everything else finishes instantly and does not repeat.
+One magenta field ends every page: a question as the heading, one line of text, a night "Email Baard" button with the address beside it as selectable text, then the social links and credit under a 2px rule.
+
+### Images
+
+All photos, covers and the video poster go through Astro's `<Image>` component. The poster is fetched and resized at build, so visitors do not contact YouTube until they press Play.
+
+### Motion
+
+- **Entrance:** his name rises once from the floor of the photo as a single piece (0.9s, strong ease-out). Nothing else enters.
+- **Hover:** 0.15s colour changes. The menu icon takes 0.3s.
+- **Scrolling:** smooth, through Lenis.
+- **Reduced motion:** smooth scrolling is off, and the entrance and all transitions finish instantly.
+
+**The One Entrance Rule.** One entrance on load, the photo fading up as the name rises, then motion only answers the visitor. Nothing flickers, loops or fires at random times.
 
 ## Do's and Don'ts
 
 ### Do:
 
-- **Do** use brass (#c9a36a) for what a fan looks for first: dates, links and actions.
-- **Do** soften text by lowering bone's opacity, and keep it at 55% or higher.
-- **Do** separate things with 1px bone lines at 8 to 20% opacity.
-- **Do** keep album art and photographs clear of overlaid labels, apart from the caption on the bio photo.
-- **Do** make a lift on hover mean "this is a link".
-- **Do** give every animation a reduced-motion fallback that stops it completely.
+- **Do** give a new section one flat colour from edge to edge, and set its text in night on colour or snow on night.
+- **Do** start every section with its heading, and put any explanation in a full sentence below it.
+- **Do** keep the dry, deadpan voice in headings, empty states and the 404 page.
+- **Do** put easy to use ahead of loud: plain labels, large targets, shows first.
+- **Do** give every band its own colour on the records, and mix the order.
+- **Do** load fonts through Astro's Fonts API and images through Astro's `<Image>` component.
+- **Do** keep photos and covers in their natural colour.
+- **Do** respect the reduced-motion setting in anything that moves.
 
 ### Don't:
 
-- **Don't** use metal cliches: blackletter type, skulls, blood red or grunge textures.
-- **Don't** add drop shadows or glow.
-- **Don't** add a light theme or light sections.
-- **Don't** use the glitch anywhere except his name in the hero and the album covers.
-- **Don't** set text smaller than 11px.
-- **Don't** bring in a second typeface.
+- **Don't** put eyebrows, small spaced labels or section numbers above headings.
+- **Don't** use novelty, mixed-width or distorted lettering anywhere.
+- **Don't** let the site read as a Leprous page, in colour, imagery or order.
+- **Don't** use metal cliches: blackletter, skulls, blood red, grunge textures or anonymous black and white.
+- **Don't** add randomly timed, looping or glitch effects.
+- **Don't** set snow text on ember, blue, magenta or maple.
+- **Don't** add shadows, blur, rounded corners or cards.
+- **Don't** place text or badges on album covers.

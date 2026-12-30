@@ -1,121 +1,61 @@
 ---
 import { shows, socials } from '../data';
-import { isPast } from '../lib/shows';
+import { groupByYear, isPast } from '../lib/shows';
 import ShowRow from './ShowRow.astro';
 
-// Split at build time so the section is right without JavaScript; the script below
-// re-checks on load, because a static build goes stale as shows happen.
 const now = Date.now();
-const sorted = shows.toSorted((a, b) => a.date.localeCompare(b.date));
-const upcoming = sorted.filter(({ date, endDate }) => !isPast(endDate ?? date, now));
-const hasPast = upcoming.length < shows.length;
-const followLinks = socials.filter(({ abbr }) => abbr === 'IG' || abbr === 'FB');
+const isOver = (show: (typeof shows)[number]) => isPast(show.endDate ?? show.date, now);
+const upcoming = shows
+  .filter((show) => !isOver(show))
+  .toSorted((a, b) => a.date.localeCompare(b.date));
+const hasPast = shows.some(isOver);
+const followLinks = socials.filter(({ name }) => name === 'Instagram' || name === 'Facebook');
 ---
 
-<section id="tour" class="section-shell">
-  <div data-reveal class="mb-2 flex flex-wrap items-baseline justify-between gap-3">
-    <div>
-      <p class="eyebrow mb-3.5">TOUR &amp; CLINICS</p>
-      <h2 class="m-0 text-[clamp(26px,4vw,40px)] font-bold tracking-[-.01em]">
-        Coming to hit things near you.
-      </h2>
-    </div>
-    <span
-      data-tour-badge
-      hidden={upcoming.length === 0}
-      class="flex items-center gap-2 text-[11px] tracking-[.14em] text-bone/65"
-    >
-      <span class="h-[7px] w-[7px] animate-[pulseDot_2s_infinite] rounded-full bg-brass"></span>
-      <span>ON TOUR <span data-tour-year>{upcoming[0]?.date.slice(0, 4)}</span></span>
-    </span>
-  </div>
+<section id="tour" class="field bg-ember text-night">
+  <div class="shell">
+    <h2 class="heading m-0">Coming to hit things near you.</h2>
 
-  <ul
-    data-reveal
-    data-upcoming
-    aria-label="Upcoming shows"
-    hidden={upcoming.length === 0}
-    class="m-0 mt-5 flex list-none flex-col p-0"
-  >
-    {upcoming.map((show) => <ShowRow {...show} />)}
-  </ul>
-
-  <div
-    data-reveal
-    data-tour-empty
-    hidden={upcoming.length > 0}
-    class="mt-5 border-y border-bone/10 px-[clamp(8px,1.5vw,16px)] py-[clamp(24px,4vw,36px)]"
-  >
-    <p class="m-0 text-[clamp(17px,2.2vw,21px)] font-semibold">No upcoming dates listed.</p>
-    <p class="mt-1.5 mb-0 text-sm leading-[1.6] text-bone/65">
-      Enjoy the quiet. Follow him to hear when it ends.
-    </p>
-    <div class="mt-3 flex flex-wrap gap-x-6">
-      {followLinks.map(({ name, url }) => (
-        <a
-          href={url}
-          target="_blank"
-          rel="noopener"
-          class="inline-flex min-h-11 items-center text-sm font-semibold text-brass underline decoration-brass/40 underline-offset-4 transition-colors hover:decoration-brass"
-        >
-          {name}
-        </a>
+    <div data-upcoming hidden={upcoming.length === 0} class="mt-[clamp(32px,5vw,64px)]">
+      {groupByYear(upcoming).map(([year, rows]) => (
+        <div data-year class="mt-10 first:mt-0">
+          <h3 class="m-0 pb-3 text-lead leading-none font-bold">{year}</h3>
+          <ul class="m-0 list-none border-b-2 p-0">
+            {rows.map((show) => <ShowRow {...show} />)}
+          </ul>
+        </div>
       ))}
     </div>
-  </div>
 
-  <a
-    href="/past-shows/"
-    data-past-link
-    hidden={!hasPast}
-    class="mt-3 inline-flex min-h-11 items-center text-sm font-semibold text-bone/80 underline decoration-bone/30 underline-offset-4 transition-colors hover:text-brass hover:decoration-brass"
-  >
-    Past shows
-  </a>
-
-  <div
-    data-reveal
-    id="contact"
-    class="mt-7 flex scroll-mt-24 flex-wrap items-center justify-between gap-[18px] rounded-md border border-brass/35 bg-[linear-gradient(120deg,rgba(201,163,106,.07),rgba(201,163,106,0))] p-[clamp(20px,3.5vw,32px)]"
-  >
-    <div>
-      <h3 class="m-0 text-[clamp(17px,2.2vw,21px)] font-semibold">Want a clinic in your city?</h3>
-      <div class="mt-1.5 text-sm text-bone/65">
-        He travels with fewer drums than you'd think. Booking &amp; management inquiries welcome.
+    <div data-tour-empty hidden={upcoming.length > 0} class="mt-10 border-y-2 py-8">
+      <p class="m-0 text-lead font-bold">No upcoming dates listed.</p>
+      <p class="mt-1 mb-0">Enjoy the quiet. Follow him to hear when it ends.</p>
+      <div class="mt-3 flex flex-wrap gap-x-7">
+        {followLinks.map(({ name, url }) => (
+          <a href={url} target="_blank" rel="noopener" class="link">{name}</a>
+        ))}
       </div>
     </div>
-    <a
-      href="mailto:baard.kolstad@gmail.com"
-      class="inline-flex flex-none items-center gap-2.5 rounded-[2px] bg-brass px-6 py-3.5 text-xs font-semibold tracking-[.18em] text-ink transition-opacity duration-[.25s] hover:opacity-85"
-    >
-      GET IN TOUCH <span aria-hidden="true">→</span>
-    </a>
+
+    <a href="/past-shows/" data-past-link hidden={!hasPast} class="link mt-6">Past shows</a>
   </div>
 </section>
 
 <script>
   import { isPast } from '../lib/shows';
 
-  const tour = document.getElementById('tour')!;
-  const upcoming = tour.querySelector<HTMLElement>('[data-upcoming]')!;
-
-  const now = Date.now();
-  const finished = Array.from(upcoming.querySelectorAll<HTMLElement>('[data-show-date]')).filter(
-    (row) => isPast(row.dataset.showEnd!, now)
-  );
-
   // Finished shows leave this list; the past shows page runs the same check and reveals them.
-  if (finished.length > 0) {
-    for (const row of finished) row.remove();
+  const tour = document.getElementById('tour')!;
+  const now = Date.now();
+  for (const row of tour.querySelectorAll<HTMLElement>('[data-show-end]')) {
+    if (!isPast(row.dataset.showEnd!, now)) continue;
+    const year = row.closest<HTMLElement>('[data-year]')!;
+    row.remove();
+    if (!year.querySelector('[data-show-end]')) year.remove();
     tour.querySelector<HTMLElement>('[data-past-link]')!.hidden = false;
-
-    const next = upcoming.querySelector<HTMLElement>('[data-show-date]');
-    if (next) {
-      tour.querySelector('[data-tour-year]')!.textContent = next.dataset.showDate!.slice(0, 4);
-    } else {
-      upcoming.hidden = true;
-      tour.querySelector<HTMLElement>('[data-tour-badge]')!.hidden = true;
-      tour.querySelector<HTMLElement>('[data-tour-empty]')!.hidden = false;
-    }
+  }
+  if (!tour.querySelector('[data-show-end]')) {
+    tour.querySelector<HTMLElement>('[data-upcoming]')!.hidden = true;
+    tour.querySelector<HTMLElement>('[data-tour-empty]')!.hidden = false;
   }
 </script>

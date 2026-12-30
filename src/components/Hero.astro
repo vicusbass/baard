@@ -1,64 +1,129 @@
 ---
 import { Image } from 'astro:assets';
 import heroImage from '../assets/baard-kolstad-drumeo.jpg';
+import PlayIcon from './PlayIcon.astro';
 
-const lines = ['Baard', 'Kolstad'];
-let letterIndex = 0;
+const bands = [
+  { name: 'Leprous', color: 'var(--color-ember)' },
+  { name: 'Rendezvous Point', color: 'var(--color-magenta)' },
+  { name: 'ICS Vortex', color: 'var(--color-maple)' },
+];
 ---
 
-<section id="top" class="relative flex min-h-svh items-end overflow-hidden">
+<section id="top" class="hero relative isolate flex flex-col overflow-hidden">
   <Image
     src={heroImage}
-    alt="Baard Kolstad at his kit"
+    alt="Baard Kolstad, shirtless, behind a large maple drum kit"
     widths={[640, 960, heroImage.width]}
     sizes="max(100vw, 150vh)"
     loading="eager"
     fetchpriority="high"
-    class="absolute inset-0 h-full w-full animate-[slowZoom_2.4s_ease-out_both] object-cover object-[50%_20%] contrast-105 saturate-85 nav:object-[60%_20%]"
+    class="photo absolute inset-0 -z-20 h-full w-full object-cover object-[51%_12%]"
   />
-  <div
-    class="absolute inset-0 bg-[linear-gradient(180deg,rgba(21,19,17,.35)_0%,rgba(21,19,17,0)_30%,rgba(21,19,17,.72)_58%,rgba(21,19,17,.95)_90%)]"
-  >
-  </div>
+  <script is:inline>
+    // On a slow connection, hold the fade until the photo has arrived.
+    {
+      const photo = document.currentScript.previousElementSibling;
+      if (!photo.complete) {
+        photo.style.animationPlayState = 'paused';
+        photo.onload = photo.onerror = () => {
+          photo.style.animationPlayState = '';
+        };
+      }
+    }
+  </script>
+  <div class="shade absolute inset-0 -z-10"></div>
 
-  <div class="relative mx-auto w-full max-w-[1160px] px-[clamp(20px,5vw,56px)] pb-[clamp(36px,7vh,72px)]">
-    <p class="mb-3.5 animate-[fadeUp_.8s_.1s_ease_both] text-[clamp(11px,1.4vw,13px)] tracking-[.32em] text-brass">
-      DRUMS — LEPROUS · RENDEZVOUS POINT · ICS VORTEX
-    </p>
-
-    <h1
-      data-glitch-title
-      aria-label="Baard Kolstad"
-      class="m-0 text-[clamp(52px,11vw,124px)] leading-[.94] font-bold tracking-[-.015em]"
-    >
-      {lines.map((word, lineIndex) => (
-        <span
-          aria-hidden="true"
-          class="mt-[-0.06em] mb-[-0.02em] block origin-bottom-left overflow-hidden pt-[.06em] pb-[.02em]"
-          style={`animation:kickPulse .5s ease ${(1.15 + lineIndex * 0.12).toFixed(2)}s 1 both`}
-        >
-          {word.split('').map((letter) => (
-            <span
-              class="inline-block"
-              style={`animation:letterRise .7s cubic-bezier(.2,1.4,.3,1) both ${(0.25 + letterIndex++ * 0.055).toFixed(3)}s`}
-            >
-              {letter}
-            </span>
+  <div class="shell mt-auto w-full pt-[88px] pb-[clamp(28px,5svh,56px)]">
+    <div class="[container-type:inline-size]">
+      <h1 class="name m-0 font-display uppercase">Baard Kolstad</h1>
+    </div>
+    <div class="mt-[clamp(20px,3.5svh,36px)] flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
+      <div>
+        <p class="m-0 text-lead leading-[1.3] font-semibold">
+          Hits things for a living. <span class="inline-block">Very precisely.</span>{' '}
+          <span class="inline-block">In these bands:</span>
+        </p>
+        <ul class="m-0 mt-3 flex list-none flex-wrap gap-x-[clamp(12px,2vw,28px)] gap-y-2 p-0">
+          {bands.map(({ name, color }) => (
+            <li class="band font-display uppercase" style={`--band:${color}`}>{name}</li>
           ))}
-        </span>
-      ))}
-    </h1>
-
-    <div class="mt-5 flex animate-[fadeUp_.8s_.4s_ease_both] flex-wrap items-end justify-between gap-4">
-      <p class="m-0 max-w-[420px] text-[clamp(14px,1.8vw,17px)] leading-[1.55] text-bone/70">
-        Hits things for a living. Very precisely.
-      </p>
-      <a
-        href="#tour"
-        class="inline-flex items-center gap-2.5 rounded-[2px] border border-brass/50 px-[22px] py-[13px] text-xs tracking-[.18em] text-brass transition-all duration-[.25s] hover:bg-brass hover:text-ink"
-      >
-        SEE TOUR DATES <span aria-hidden="true">→</span>
-      </a>
+        </ul>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <a href="#tour" class="btn bg-ember text-night hover:bg-snow max-[480px]:grow max-[480px]:px-4">Tour dates</a>
+        <a href="#watch" class="btn max-[480px]:grow max-[480px]:px-4 border-snow bg-night/60 text-snow hover:bg-snow hover:text-night">
+          <PlayIcon />
+          Watch him play
+        </a>
+      </div>
     </div>
   </div>
 </section>
+
+<style>
+  /* Full width on one line; two lines on narrow screens. */
+  .name {
+    margin-left: -0.037em;
+    font-size: 22.9cqi;
+    font-weight: 400;
+    line-height: 0.8;
+    white-space: nowrap;
+    animation: rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+
+  @media (max-width: 640px) {
+    .name {
+      width: min-content;
+      font-size: 42.6cqi;
+      white-space: normal;
+    }
+  }
+
+  .band {
+    border-bottom: 6px solid var(--band);
+    padding-bottom: 6px;
+    font-size: clamp(1.5rem, 0.95rem + 2.7vw, 3rem);
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  /* The house lights come up. */
+  .photo {
+    animation: lights 1.8s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+
+  @keyframes lights {
+    from {
+      opacity: 0;
+      transform: scale(1.06);
+    }
+  }
+
+  .hero {
+    min-height: calc(100svh - 72px);
+  }
+
+  /* Darkens only the floor under the text, so the kit keeps its colour. */
+  .shade {
+    background: linear-gradient(to top, rgb(11 15 18 / 0.94) 0, rgb(11 15 18 / 0.8) 200px, transparent 460px);
+  }
+
+  /* Sideways phones: keep the text off his face. */
+  @media (max-height: 520px) and (orientation: landscape) {
+    .hero {
+      min-height: 420px;
+    }
+
+    .name {
+      width: auto;
+      font-size: 16cqi;
+      white-space: nowrap;
+    }
+
+    .shade {
+      background: linear-gradient(to top, rgb(11 15 18 / 0.94) 0, rgb(11 15 18 / 0.8) 150px, transparent 260px);
+    }
+  }
+</style>
+
