@@ -11,14 +11,14 @@ import { albums } from '../data';
         Records he hit things on.
       </h2>
     </div>
-    <div class="text-xs text-bone/50">Selected albums</div>
+    <div class="text-xs text-bone/60">Selected albums</div>
   </div>
 
-  <div class="grid grid-cols-1 gap-[clamp(18px,2.5vw,24px)] min-[480px]:grid-cols-[repeat(auto-fill,minmax(220px,1fr))]">
+  <ul class="m-0 grid list-none grid-cols-2 gap-[clamp(18px,2.5vw,24px)] p-0 min-[600px]:grid-cols-[repeat(auto-fill,minmax(220px,1fr))]">
     {albums.map(({ title, band, year, cover, url }) => (
-      <div
+      <li
         data-reveal-card
-        class="flex flex-col gap-3 transition-transform duration-[.25s] hover:-translate-y-1"
+        class="group relative flex flex-col gap-3 transition-transform duration-[.25s] hover:-translate-y-1"
       >
         <div
           data-cover
@@ -26,25 +26,25 @@ import { albums } from '../data';
         >
           <Image
             src={cover}
-            alt={`${title} artwork`}
+            alt=""
             class="absolute inset-0 h-full w-full object-cover"
           />
-          <span class="pointer-events-none absolute top-2.5 left-2.5 rounded-[2px] bg-ink/60 px-2 py-1 text-[9px] tracking-[.16em] text-bone/55">
-            {year}
-          </span>
         </div>
         <div>
           <a
             href={url}
             target="_blank"
             rel="noopener"
-            class="text-[13.5px] leading-[1.3] font-semibold transition-colors hover:text-brass"
+            class="text-sm leading-[1.3] font-semibold transition-colors group-hover:text-brass after:absolute after:inset-0"
           >
-            {title}
+            {title}<span class="sr-only"> by {band} on Spotify</span>
           </a>
-          <div class="mt-[3px] text-[11px] tracking-[.1em] text-bone/50">{band}</div>
+          <div class="mt-[3px] flex flex-wrap gap-x-2 text-[11px] tracking-[.1em] text-bone/60">
+            <span>{band}</span>
+            <span>{year}</span>
+          </div>
         </div>
-      </div>
+      </li>
     ))}
-  </div>
+  </ul>
 </section>

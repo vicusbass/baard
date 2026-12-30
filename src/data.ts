@@ -58,96 +58,127 @@ export const albums: Album[] = [
     band: 'LEPROUS',
     year: '2024',
     cover: melodiesOfAtonement,
-    url: spotifyArtist,
+    url: 'https://open.spotify.com/album/7che370riS3bsNt3wKq0sI',
   },
   {
     title: 'Aphelion',
     band: 'LEPROUS',
     year: '2021',
     cover: aphelion,
-    url: spotifyArtist,
+    url: 'https://open.spotify.com/album/1FqPZscG7gDH6utCpoWnkG',
   },
   {
     title: 'Pitfalls',
     band: 'LEPROUS',
     year: '2019',
     cover: pitfalls,
-    url: spotifyArtist,
+    url: 'https://open.spotify.com/album/1A5H6pesxiKqvVFGMKprSM',
   },
   {
     title: 'Malina',
     band: 'LEPROUS',
     year: '2017',
     cover: malina,
-    url: spotifyArtist,
+    url: 'https://open.spotify.com/album/0DvboP39IwpnJU9QrKIpDW',
   },
   {
     title: 'The Congregation',
     band: 'LEPROUS',
     year: '2015',
     cover: theCongregation,
-    url: spotifyArtist,
+    url: 'https://open.spotify.com/album/0BTCS1O61sSYZ8o5kCqx03',
   },
   {
     title: 'Dream Chaser',
     band: 'RENDEZVOUS POINT',
     year: '2024',
     cover: dreamChaser,
-    url: spotifyArtist,
+    url: 'https://open.spotify.com/album/0EoTgMQbkcCprkuVcLuJsE',
   },
   {
     title: 'Universal Chaos',
     band: 'RENDEZVOUS POINT',
     year: '2019',
     cover: universalChaos,
-    url: spotifyArtist,
+    url: 'https://open.spotify.com/album/0Y0ePzJHJBkqbepJUqGHA3',
   },
   {
     title: 'Winter Thrice',
     band: 'BORKNAGAR',
     year: '2016',
     cover: winterThrice,
-    url: spotifyArtist,
+    url: 'https://open.spotify.com/album/0gEVAS1nvmQr5yHyuZ3eu4',
   },
 ];
 
 export interface Show {
+  /** Local calendar date of the show, or a festival's first day, as YYYY-MM-DD. */
   date: string;
-  year: string;
+  /** Last day of a multi-day festival, as YYYY-MM-DD. */
+  endDate?: string;
   venue: string;
   city: string;
-  tag: 'LEPROUS' | 'CLINIC';
+  tag: 'LEPROUS' | 'CLINIC' | 'SOLO';
+  /** Where to buy tickets. Without it, the row shows no ticket link. */
+  ticketUrl?: string;
 }
 
+/** Any order: the tour section sorts these and moves finished shows to /past-shows/. */
 export const shows: Show[] = [
-  { date: 'SEP 12', year: '2026', venue: 'Sentrum Scene', city: 'Oslo, Norway', tag: 'LEPROUS' },
+  { date: '2026-09-12', venue: 'Sentrum Scene', city: 'Oslo, Norway', tag: 'LEPROUS' },
+  { date: '2026-09-18', venue: 'Huxleys Neue Welt', city: 'Berlin, Germany', tag: 'LEPROUS' },
+  { date: '2026-10-02', venue: '013 Poppodium', city: 'Tilburg, Netherlands', tag: 'LEPROUS' },
+  { date: '2026-10-14', venue: 'Drum City — solo clinic', city: 'Oslo, Norway', tag: 'CLINIC' },
+  { date: '2026-11-07', venue: 'Electric Ballroom', city: 'London, UK', tag: 'LEPROUS' },
   {
-    date: 'SEP 18',
-    year: '2026',
-    venue: 'Huxleys Neue Welt',
-    city: 'Berlin, Germany',
-    tag: 'LEPROUS',
-  },
-  {
-    date: 'OCT 02',
-    year: '2026',
-    venue: '013 Poppodium',
-    city: 'Tilburg, Netherlands',
-    tag: 'LEPROUS',
-  },
-  {
-    date: 'OCT 14',
-    year: '2026',
-    venue: 'Drum City — solo clinic',
-    city: 'Oslo, Norway',
-    tag: 'CLINIC',
-  },
-  { date: 'NOV 07', year: '2026', venue: 'Electric Ballroom', city: 'London, UK', tag: 'LEPROUS' },
-  {
-    date: 'NOV 21',
-    year: '2026',
+    date: '2026-11-21',
     venue: 'Drumeo Studios — clinic',
     city: 'Abbotsford, Canada',
     tag: 'CLINIC',
+  },
+  {
+    date: '2027-01-09',
+    venue: 'IF Performance Hall Beşiktaş — with Greyson Nekrutman',
+    city: 'Istanbul, Türkiye',
+    tag: 'SOLO',
+    ticketUrl:
+      'https://biletinial.com/tr-tr/muzik/drum-show-istanbul-greyson-nekrutman-baard-kolstad',
+  },
+  {
+    date: '2027-01-14',
+    venue: 'Kilden Performing Arts Centre',
+    city: 'Kristiansand, Norway',
+    tag: 'LEPROUS',
+    ticketUrl: 'https://kilden.com/program/49737-leprous-melodies-of-atonement-tour/',
+  },
+  {
+    date: '2027-01-15',
+    venue: 'Bryggeriet',
+    city: 'Tromsø, Norway',
+    tag: 'LEPROUS',
+    ticketUrl: 'https://www.ticketmaster.no/event/836563618',
+  },
+  {
+    date: '2027-01-16',
+    venue: 'Stormen Konserthus',
+    city: 'Bodø, Norway',
+    tag: 'LEPROUS',
+    ticketUrl: 'https://billetter.stormen.no/nb/buyingflow/tickets/48451/97633',
+  },
+  {
+    date: '2027-06-30',
+    endDate: '2027-07-03',
+    venue: 'Resurrection Fest',
+    city: 'Viveiro, Spain',
+    tag: 'LEPROUS',
+    ticketUrl: 'https://www.resurrectionfest.es/en/',
+  },
+  {
+    date: '2027-07-23',
+    endDate: '2027-07-24',
+    venue: 'Malstrøm',
+    city: 'Hønefoss, Norway',
+    tag: 'LEPROUS',
+    ticketUrl: 'https://malstromfestivalen.no/',
   },
 ];

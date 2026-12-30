@@ -1,0 +1,58 @@
+---
+import Footer from '../components/Footer.astro';
+import Nav from '../components/Nav.astro';
+import ShowRow from '../components/ShowRow.astro';
+import { shows } from '../data';
+import Layout from '../layouts/Layout.astro';
+import { isPast } from '../lib/shows';
+
+// Every show is rendered, newest first. Those still to come stay hidden until the script
+// below finds they have finished, so the page is right even when the build is old.
+const now = Date.now();
+const rows = shows
+  .toSorted((a, b) => b.date.localeCompare(a.date))
+  .map((show) => ({ ...show, hidden: !isPast(show.endDate ?? show.date, now) }));
+---
+
+<Layout
+  title="Past shows — Baard Kolstad"
+  description="Past concerts and drum clinics by Baard Kolstad, drummer for Leprous, Rendezvous Point and ICS Vortex."
+>
+  <Nav />
+  <main id="main" tabindex="-1" class="outline-none min-h-[70svh] pt-10">
+    <div class="section-shell">
+      <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+        <h1 class="m-0 text-[clamp(26px,4vw,40px)] font-bold tracking-[-.01em]">Past shows</h1>
+        <a
+          href="/#tour"
+          class="inline-flex min-h-11 items-center text-sm font-semibold text-brass underline decoration-brass/40 underline-offset-4 transition-colors hover:decoration-brass"
+        >
+          Upcoming dates
+        </a>
+      </div>
+
+      <ul data-past class="m-0 mt-5 flex list-none flex-col p-0">
+        {rows.map((show) => <ShowRow {...show} />)}
+      </ul>
+      <p
+        data-past-empty
+        hidden={rows.some(({ hidden }) => !hidden)}
+        class="mt-5 text-base text-bone/65"
+      >
+        No past shows yet.
+      </p>
+    </div>
+  </main>
+  <Footer />
+</Layout>
+
+<script>
+  import { isPast } from '../lib/shows';
+
+  const now = Date.now();
+  for (const row of document.querySelectorAll<HTMLElement>('[data-past] > [hidden]')) {
+    if (!isPast(row.dataset.showEnd!, now)) continue;
+    row.hidden = false;
+    document.querySelector<HTMLElement>('[data-past-empty]')!.hidden = true;
+  }
+</script>

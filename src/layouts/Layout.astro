@@ -29,6 +29,8 @@ const ogImageURL = new URL(ogImage, Astro.site);
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    {/* Keep the site out of search results until launch, then remove. */}
+    <meta name="robots" content="noindex" />
     <link rel="canonical" href={canonicalURL} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -45,9 +47,16 @@ const ogImageURL = new URL(ogImage, Astro.site);
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageURL} />
     <meta name="twitter:image:alt" content={ogImageAlt} />
+    <meta name="theme-color" content="#151311" />
     <meta name="generator" content={Astro.generator} />
   </head>
   <body class="bg-ink font-sans text-bone antialiased">
+    <a
+      href="#main"
+      class="sr-only z-60 rounded-[2px] bg-brass text-sm font-semibold text-ink focus:not-sr-only focus:fixed focus:px-5 focus:py-3 focus:top-3 focus:left-3"
+    >
+      Skip to content
+    </a>
     <slot />
   </body>
 </html>

@@ -1,0 +1,55 @@
+---
+import type { Show } from '../data';
+import { formatShowDay } from '../lib/shows';
+
+interface Props extends Show {
+  hidden?: boolean;
+}
+
+const { hidden, date, endDate, venue, city, tag, ticketUrl } = Astro.props;
+---
+
+<li
+  hidden={hidden}
+  data-show-date={date}
+  data-show-end={endDate ?? date}
+  class="grid grid-cols-[76px_minmax(0,1fr)] items-start gap-x-[clamp(12px,3vw,28px)] gap-y-3 border-b border-bone/10 px-[clamp(8px,1.5vw,16px)] py-[clamp(16px,2.5vw,22px)] transition-colors duration-[.25s] hover:bg-brass/6 min-[560px]:grid-cols-[76px_minmax(0,1fr)_auto] min-[560px]:items-center"
+>
+  <div class="tabular-nums">
+    <time datetime={date} class="block text-[15px] font-bold text-brass in-data-past:text-bone/65">
+      {formatShowDay(date)}
+    </time>
+    {endDate && (
+      <span class="mt-0.5 block text-[11px] font-semibold text-bone/80">
+        to <time datetime={endDate}>{formatShowDay(endDate)}</time>
+      </span>
+    )}
+    <span class="mt-0.5 block text-[11px] tracking-[.1em] text-bone/60">{date.slice(0, 4)}</span>
+  </div>
+  <div class="text-left wrap-anywhere">
+    <div dir="auto" class="text-[clamp(14px,1.8vw,17px)] font-semibold in-data-past:text-bone/80">
+      {venue}
+    </div>
+    <div dir="auto" class="mt-0.5 text-xs text-bone/60">{city}</div>
+  </div>
+  <div class="col-start-2 flex flex-wrap items-center gap-3.5 min-[560px]:col-start-3">
+    <span
+      class:list={[
+        'rounded-[2px] border px-2.5 py-[5px] text-[11px] tracking-[.12em]',
+        tag === 'CLINIC' ? 'border-brass/50 text-brass' : 'border-bone/20 text-bone/60',
+      ]}
+    >
+      {tag}
+    </span>
+    {ticketUrl && (
+      <a
+        href={ticketUrl}
+        target="_blank"
+        rel="noopener"
+        class="-my-3 inline-flex min-h-11 items-center text-xs tracking-[.1em] text-bone/80 underline decoration-bone/30 underline-offset-4 transition-colors hover:text-brass in-data-past:hidden"
+      >
+        TICKETS<span class="sr-only"> for {venue}, {city}</span>
+      </a>
+    )}
+  </div>
+</li>
