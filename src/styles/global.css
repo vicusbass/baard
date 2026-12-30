@@ -9,6 +9,18 @@
   --breakpoint-nav: 720px;
 }
 
+html {
+  color-scheme: dark;
+  background: var(--color-ink);
+}
+
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-brass);
+    outline-offset: 3px;
+  }
+}
+
 ::selection {
   background: var(--color-brass);
   color: var(--color-ink);
@@ -166,6 +178,8 @@
   ::after {
     animation-duration: 0.01ms !important;
     animation-delay: 0ms !important;
+    /* Without this, infinite animations loop every 0.01ms and flicker */
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
 }

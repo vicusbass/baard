@@ -7,17 +7,20 @@ const stats = [
   { value: '700+', label: 'SHOWS PLAYED' },
   { value: '1', label: 'SHIRT ON STAGE, RARELY' },
 ];
+
+// The 3:2 photo fills a 4:5 frame by height, so it renders 1.875x wider than its column.
+// `sizes` describes that width; the widths match Hero's so both can share cached files.
 ---
 
 <section id="bio" class="section-shell">
   <p data-reveal class="eyebrow mb-[18px]">BIO</p>
 
-  <div class="grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] items-start gap-[clamp(28px,5vw,64px)]">
+  <div class="grid grid-cols-1 items-start gap-[clamp(28px,5vw,64px)] nav:grid-cols-2">
     <div data-reveal>
-      <h2 class="mb-5 text-[clamp(26px,4vw,40px)] leading-[1.15] font-bold tracking-[-.01em] text-pretty">
+      <h2 class="mb-5 nav:-mt-[.2em] text-[clamp(26px,4vw,40px)] leading-[1.15] font-bold tracking-[-.01em] text-pretty">
         From Oslo street corners to the engine room of progressive metal.
       </h2>
-      <p class="m-0 text-[clamp(14px,1.6vw,16px)] leading-[1.75] text-bone/80 text-pretty">
+      <p class="m-0 text-base leading-[1.7] nav:leading-[1.75] text-bone/80 text-pretty">
         Baard learned dynamics the honest way — busking on Karl Johan. A national drum championship
         later, he became the rhythmic engine of Leprous, and a fixture in Rendezvous Point and ICS
         Vortex. Critics call him surgical. Audiences call him a force of nature. He'd probably just
@@ -28,21 +31,21 @@ const stats = [
         {stats.map(({ value, label }) => (
           <div>
             <div class="text-[clamp(24px,3vw,32px)] font-bold text-brass">{value}</div>
-            <div class="mt-1 text-[10.5px] tracking-[.1em] text-bone/55">{label}</div>
+            <div class="mt-1 text-xs tracking-[.06em] text-bone/55 nav:text-[11px] nav:tracking-[.08em]">{label}</div>
           </div>
         ))}
       </div>
     </div>
 
-    <div data-reveal class="relative aspect-4/5 min-h-80 overflow-hidden rounded">
+    <div data-reveal class="relative aspect-4/5 overflow-hidden rounded min-[480px]:max-nav:aspect-3/2">
       <Image
         src={portrait}
         alt="Baard behind the kit"
-        widths={[480, 800, 1200]}
-        sizes="(min-width: 660px) 50vw, 100vw"
+        widths={[640, 960, portrait.width]}
+        sizes="(min-width: 1160px) 925px, (min-width: 720px) 80vw, (min-width: 480px) 90vw, calc(188vw - 75px)"
         class="absolute inset-0 h-full w-full object-cover object-[48%_15%] grayscale-50 contrast-108"
       />
-      <span class="absolute bottom-3.5 left-3.5 bg-ink/65 px-3 py-1.5 text-[10px] tracking-[.2em] text-bone/85 backdrop-blur-[4px]">
+      <span class="absolute bottom-3.5 left-3.5 bg-ink/65 px-3 py-1.5 text-[11px] tracking-[.18em] text-bone/85 backdrop-blur-[4px]">
         NATURAL HABITAT
       </span>
     </div>
