@@ -35,7 +35,7 @@ export interface Album {
   url: string;
 }
 
-/** Shown in this order, mixed so that no single band owns the first row. */
+/** Shown in this order: by release date, newest first. */
 export const albums: Album[] = [
   {
     title: 'Melodies of Atonement',
@@ -59,11 +59,11 @@ export const albums: Album[] = [
     url: 'https://open.spotify.com/album/1FqPZscG7gDH6utCpoWnkG',
   },
   {
-    title: 'Winter Thrice',
-    band: 'Borknagar',
-    year: '2016',
-    cover: winterThrice,
-    url: 'https://open.spotify.com/album/0gEVAS1nvmQr5yHyuZ3eu4',
+    title: 'Pitfalls',
+    band: 'Leprous',
+    year: '2019',
+    cover: pitfalls,
+    url: 'https://open.spotify.com/album/1A5H6pesxiKqvVFGMKprSM',
   },
   {
     title: 'Universal Chaos',
@@ -73,18 +73,18 @@ export const albums: Album[] = [
     url: 'https://open.spotify.com/album/0Y0ePzJHJBkqbepJUqGHA3',
   },
   {
-    title: 'Pitfalls',
-    band: 'Leprous',
-    year: '2019',
-    cover: pitfalls,
-    url: 'https://open.spotify.com/album/1A5H6pesxiKqvVFGMKprSM',
-  },
-  {
     title: 'Malina',
     band: 'Leprous',
     year: '2017',
     cover: malina,
     url: 'https://open.spotify.com/album/0DvboP39IwpnJU9QrKIpDW',
+  },
+  {
+    title: 'Winter Thrice',
+    band: 'Borknagar',
+    year: '2016',
+    cover: winterThrice,
+    url: 'https://open.spotify.com/album/0gEVAS1nvmQr5yHyuZ3eu4',
   },
   {
     title: 'The Congregation',

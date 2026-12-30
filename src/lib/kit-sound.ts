@@ -30,6 +30,7 @@ let context: AudioContext | undefined;
 let output: AudioNode;
 const takes = new Map<string, Promise<AudioBuffer>[]>();
 const hits = new Map<string, number>();
+let held: AudioNode | undefined;
 
 /** Browsers only allow sound after a tap or key press, so call this from one. */
 export function wake() {
@@ -74,5 +75,10 @@ export async function hit(id: string) {
   const playbackRate = 0.985 + Math.random() * 0.03;
   const source = new AudioBufferSourceNode(audio, { buffer, playbackRate });
   source.connect(new GainNode(audio, { gain: 10 ** (levels[id] / 20) })).connect(output);
+  // Until a finger lifts, phones hold every sound back. Keep only the last, or they all go off together.
+  if (audio.state !== 'running') {
+    held?.disconnect();
+    held = source;
+  }
   source.start();
 }

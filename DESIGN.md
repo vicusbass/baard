@@ -78,8 +78,8 @@ components:
     backgroundColor: "{colors.ember}"
     textColor: "{colors.night}"
   show-row-hover:
-    backgroundColor: "{colors.night}"
-    textColor: "{colors.snow}"
+    backgroundColor: "{colors.ember}"
+    textColor: "{colors.night}"
 ---
 
 # Design System: Baard Kolstad
@@ -131,7 +131,7 @@ A cool near-black and near-white, broken up by three saturated colours used at f
 
 **The Night on Colour Rule.** Text on ember, blue, magenta or maple is always night. Snow on ember or magenta is below 3:1 and fails.
 
-**The Every Band Its Own Colour Rule.** On the records, the band colour sets the band line, the bar under the tile and the hover fill. A new band gets its own colour or snow, never another band's. Order the albums so no single band owns the first row.
+**The Every Band Its Own Colour Rule.** On the records, the band colour sets the band line, the bar under the tile and the hover fill. A new band gets its own colour or snow, never another band's. Albums run by release date, newest first.
 
 ## Typography
 
@@ -176,7 +176,7 @@ The hero fills the screen apart from a strip at the bottom, so the ember shows s
 | 760px | Albums go from two columns to four |
 | 820px (`nav`) | The full menu replaces the menu button |
 | 900px | The bio puts the 700+ figure and the text side by side, under a full-width heading |
-| 880px | Below this the playable kit keeps its size and scrolls sideways, so every drum stays big enough to hit |
+| 880px | Below this the empty floor beside the playable kit is cropped, so the whole kit fills the width. A finger that just misses a small piece still hits it |
 
 Phones held sideways get a shorter hero and a smaller one-line name, so the text stays off his face.
 
@@ -219,11 +219,11 @@ Bold, with a 2px underline offset 5px that thickens to 4px on hover. Standalone 
 
 The date is the anchor, set large in League Gothic. Then come the city in bold with the venue below, the band and weekday as plain text, and a night "Tickets" button. Rows are split by 2px rules and grouped by year.
 
-A row with tickets is one large link: on hover the whole row turns night from edge to edge and the button turns ember. A row without tickets does not react. Festivals show their last day under the first. Past shows use the same rows without buttons. When there are no dates, a short dry line says so and links to where he can be followed.
+A row with tickets is one large link: on hover or focus a 4px line draws under the city and the button turns snow. The row itself keeps its colour. A row without tickets does not react. Festivals show their last day under the first. Past shows use the same rows without buttons. When there are no dates, a short dry line says so and links to where he can be followed.
 
 ### Album tiles
 
-A square cover with nothing on top of it, then the title, the band and year, and a 6px bar in the band's colour. The whole tile links to Spotify. On hover or focus the tile fills with the band's colour, the text turns night and moves in slightly.
+A square cover with nothing on top of it, then the title, the band and year (on two lines below 760px), and a 6px bar in the band's colour. The whole tile links to Spotify. On hover or focus the tile fills with the band's colour, the text turns night and moves in slightly. The band's colour also holds the place of a cover until it is loaded and wipes up over it.
 
 ### Playable kit (signature)
 
@@ -251,12 +251,15 @@ All photos, covers and the video poster go through Astro's `<Image>` component. 
 
 ### Motion
 
-- **Entrance:** his name rises once from the floor of the photo as a single piece (0.9s, strong ease-out). Nothing else enters.
-- **Hover:** 0.15s colour changes. The menu icon takes 0.3s.
+- **Entrance:** his name rises once from the floor of the photo as a single piece (0.9s, strong ease-out).
+- **Section headings:** the same rise, one word after the other, once, as the heading scrolls in (0.7s a word, all words started within 0.45s).
+- **Album covers:** wipe up over the band's colour, left to right, once, as they scroll in (0.8s, 0.09s apart).
+- **Glitch:** while the records are on screen, one visible cover at random tears like a bad video feed for 0.55s, every 1.8 to 4.5 seconds. Never the cover being pointed at.
+- **Hover:** 0.15s colour changes. The line under a show's city takes 0.25s. The menu icon takes 0.3s.
 - **Scrolling:** smooth, through Lenis.
-- **Reduced motion:** smooth scrolling is off, and the entrance and all transitions finish instantly.
+- **Reduced motion:** smooth scrolling, the heading and cover entrances and the glitch are off, and everything else finishes instantly.
 
-**The One Entrance Rule.** One entrance on load, the photo fading up as the name rises, then motion only answers the visitor. Nothing flickers, loops or fires at random times.
+**The One Entrance Rule.** One entrance on load, the photo fading up as the name rises. After that, each section heading and album cover enters once as it scrolls in, and one thing moves by itself: the glitch on the album covers.
 
 ## Do's and Don'ts
 
@@ -266,7 +269,7 @@ All photos, covers and the video poster go through Astro's `<Image>` component. 
 - **Do** start every section with its heading, and put any explanation in a full sentence below it.
 - **Do** keep the dry, deadpan voice in headings, empty states and the 404 page.
 - **Do** put easy to use ahead of loud: plain labels, large targets, shows first.
-- **Do** give every band its own colour on the records, and mix the order.
+- **Do** give every band its own colour on the records.
 - **Do** load fonts through Astro's Fonts API and images through Astro's `<Image>` component.
 - **Do** keep photos and covers in their natural colour.
 - **Do** respect the reduced-motion setting in anything that moves.
@@ -277,7 +280,7 @@ All photos, covers and the video poster go through Astro's `<Image>` component. 
 - **Don't** use novelty, mixed-width or distorted lettering anywhere.
 - **Don't** let the site read as a Leprous page, in colour, imagery or order.
 - **Don't** use metal cliches: blackletter, skulls, blood red, grunge textures or anonymous black and white.
-- **Don't** add randomly timed, looping or glitch effects.
+- **Don't** use the glitch, or anything else that moves by itself, outside the album covers.
 - **Don't** set snow text on ember, blue, magenta or maple.
 - **Don't** add shadows, blur, rounded corners or cards.
 - **Don't** place text or badges on album covers.

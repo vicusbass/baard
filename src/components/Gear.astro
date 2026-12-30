@@ -5,6 +5,7 @@ import hits from '../assets/kit/hits.json';
 import seat from '../assets/kit/seat.jpg';
 import turn from '../assets/kit/turn.mp4';
 import turnBack from '../assets/kit/turn-back.mp4';
+import { findAims } from '../lib/kit-targets';
 
 interface Group {
   kind: 'drum' | 'snare' | 'cymbal';
@@ -87,7 +88,7 @@ const views = [
     alt: 'The kit from the front, with blue light tubes on the studio wall behind it',
   },
 ] as const;
-const sizes = '(min-width: 880px) min(100vw, 178vh), 880px';
+const sizes = '(min-width: 880px) min(100vw, 178vh), min(136vw, 880px)';
 ---
 
 <section id="gear" class="field bg-night">
@@ -98,10 +99,10 @@ const sizes = '(min-width: 880px) min(100vw, 178vh), 880px';
     </p>
   </div>
 
-  <div class="scroller mt-[clamp(20px,3vw,40px)]">
+  <div class="room mt-[clamp(20px,3vw,40px)]">
     <div class="stage" data-view="seat">
       {views.map(({ name, image, alt }) => (
-        <div class="view" data-for={name}>
+        <div class="view" data-for={name} data-aims={JSON.stringify(findAims(hits[name]))}>
           <Image src={image} alt={alt} widths={[1000, 1500, 2000, 2800]} sizes={sizes} class="block w-full" />
           <svg viewBox="0 0 1600 900" class="absolute inset-0 h-full w-full">
             {hits[name].map(({ id, points }) => (
@@ -144,18 +145,30 @@ const sizes = '(min-width: 880px) min(100vw, 178vh), 880px';
 </section>
 
 <style>
-  /* Phones scroll the kit sideways, so that every drum stays big enough to hit. */
-  .scroller {
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scrollbar-width: none;
+  /* Small screens crop the empty floor on both sides, so the whole kit fills the width. */
+  .room {
+    display: flex;
+    justify-content: center;
+    overflow: clip;
   }
 
   .stage {
     position: relative;
-    margin-inline: auto;
-    width: max(880px, min(100%, (100svh - 64px) * 16 / 9));
+    flex: none;
+    width: min(136%, max(min(100%, (100svh - 64px) * 16 / 9), min(880px, 100svh * 16 / 9)));
     aspect-ratio: 16 / 9;
+  }
+
+  /* The kit stands slightly right of the middle of the picture. */
+  @media (max-width: 879px) {
+    .stage {
+      translate: -1.5%;
+    }
+  }
+
+  svg {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
   }
 
   /* The studio floor runs past the picture, so all four edges fade into the page. */
@@ -193,7 +206,6 @@ const sizes = '(min-width: 880px) min(100vw, 178vh), 880px';
     stroke: transparent;
     stroke-linejoin: round;
     stroke-width: 5;
-    touch-action: manipulation;
     transform-box: fill-box;
     transform-origin: center;
     transition: stroke 0.15s;
@@ -241,15 +253,13 @@ const sizes = '(min-width: 880px) min(100vw, 178vh), 880px';
 
 <script>
   import { hit, prepare, wake } from '../lib/kit-sound';
+  import { pickTarget } from '../lib/kit-targets';
 
   const stage = document.querySelector<HTMLElement>('.stage')!;
-  const scroller = stage.parentElement!;
   const button = document.querySelector<HTMLButtonElement>('#turn-kit')!;
   const drums = stage.querySelectorAll<SVGPolygonElement>('[data-hit]');
   const parts = document.querySelectorAll<HTMLElement>('[data-parts]');
   const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
-
-  scroller.scrollLeft = (scroller.scrollWidth - scroller.clientWidth) / 2;
 
   const cymbals = /ride|crash|ozone|stack|china/;
   const strike = (drum: SVGPolygonElement) => {
@@ -265,11 +275,23 @@ const sizes = '(min-width: 880px) min(100vw, 178vh), 880px';
     );
   };
 
-  for (const drum of drums) {
-    // On press, not on release: a drum that answers late feels broken.
-    drum.addEventListener('pointerdown', (event) => {
-      if (event.button === 0) strike(drum);
+  // On press, not on release: a drum that answers late feels broken.
+  for (const view of stage.querySelectorAll<HTMLElement>('.view')) {
+    const aims = JSON.parse(view.dataset.aims!);
+    view.addEventListener('pointerdown', (event) => {
+      if (event.button !== 0) return;
+      let id = (event.target as Element).closest<SVGPolygonElement>('[data-hit]')?.dataset.hit;
+      if (event.pointerType === 'touch') {
+        const { left, top, width } = view.getBoundingClientRect();
+        const scale = 1600 / width;
+        id = pickTarget(aims, (event.clientX - left) * scale, (event.clientY - top) * scale, id, 20 * scale);
+      }
+      const drum = id && view.querySelector<SVGPolygonElement>(`[data-hit="${id}"]`);
+      if (drum) strike(drum);
     });
+  }
+
+  for (const drum of drums) {
     drum.addEventListener('keydown', (event) => {
       if (event.repeat || (event.key !== 'Enter' && event.key !== ' ')) return;
       event.preventDefault();

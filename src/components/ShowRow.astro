@@ -17,7 +17,7 @@ const tickets = !past && ticketUrl;
   data-show-end={endDate ?? date}
   class:list={[
     'row relative grid items-center gap-x-[clamp(16px,3vw,40px)] gap-y-1 border-t-2 border-current py-[clamp(18px,2.4vw,28px)]',
-    tickets && 'has-link transition-colors duration-150',
+    tickets && 'has-link',
   ]}
 >
   <div class="day font-display text-[clamp(2.5rem,1.7rem+2.8vw,4.25rem)] leading-[.86] whitespace-nowrap uppercase">
@@ -29,7 +29,7 @@ const tickets = !past && ticketUrl;
     )}
   </div>
   <div class="place wrap-anywhere">
-    <div dir="auto" class="text-lead leading-[1.2] font-bold">{city}</div>
+    <div dir="auto" class="text-lead leading-[1.2] font-bold"><span class="city">{city}</span></div>
     <div dir="auto">{venue}</div>
   </div>
   <div class="who">{tag}{!endDate && <>, {formatShowWeekday(date)}</>}</div>
@@ -71,16 +71,22 @@ const tickets = !past && ticketUrl;
     padding-block: 6px;
   }
 
-  .has-link:hover {
-    background: var(--color-night);
-    color: var(--color-snow);
-    box-shadow: 0 0 0 100vmax var(--color-night);
-    clip-path: inset(0 -100vmax);
+  /* The row is one link, so it answers like one: the city is underlined and the button lights up. */
+  .city {
+    padding-bottom: 2px;
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 4px no-repeat;
+    transition: background-size 0.25s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
-  .has-link:hover .buy {
-    background: var(--color-ember);
-    color: var(--color-night);
+  .has-link:is(:hover, :focus-within) {
+    & .city {
+      background-size: 100% 4px;
+    }
+
+    & .buy {
+      background: var(--color-snow);
+      color: var(--color-night);
+    }
   }
 
   @media (min-width: 720px) {

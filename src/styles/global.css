@@ -112,6 +112,17 @@ html {
   }
 }
 
+/* Set by src/lib/entrance.ts on headings that have not scrolled in yet. */
+.heading[data-waiting] {
+  opacity: 0;
+}
+
+@media print, (prefers-reduced-motion: reduce) {
+  .heading[data-waiting] {
+    opacity: 1;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   ::before,

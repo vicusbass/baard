@@ -65,6 +65,7 @@ const ogImageURL = new URL(ogImage, Astro.site);
 
 <script>
   import Lenis from 'lenis';
+  import { easeOut, onEntrance } from '../lib/entrance';
 
   // Smooth scrolling follows the reduced-motion setting, even when it changes mid-visit.
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -76,4 +77,29 @@ const ogImageURL = new URL(ogImage, Astro.site);
   };
   sync();
   reduced.addEventListener('change', sync);
+
+  // Section headings come up from the floor like his name, one word after the other.
+  onEntrance(document.querySelectorAll<HTMLElement>('h2.heading'), async (heading) => {
+    const text = heading.textContent!.trim();
+    const words = text.split(/\s+/).map((word) => {
+      const span = document.createElement('span');
+      span.className = 'inline-block';
+      span.textContent = word;
+      return span;
+    });
+    heading.replaceChildren(...words.flatMap((word) => [word, ' ']));
+    delete heading.dataset.waiting;
+    const step = Math.min(90, 450 / words.length);
+    const rises = words.map((word, i) =>
+      word.animate(
+        [
+          { clipPath: 'inset(0 0 100%)', transform: 'translateY(60%)' },
+          { clipPath: 'inset(-10% 0 -10%)', transform: 'none' },
+        ],
+        { duration: 700, delay: i * step, easing: easeOut, fill: 'backwards' },
+      ),
+    );
+    await Promise.allSettled(rises.map((rise) => rise.finished));
+    heading.textContent = text;
+  });
 </script>

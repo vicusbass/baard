@@ -133,6 +133,21 @@
         "purpose": "His name rises once on load, as one piece."
       },
       {
+        "name": "heading-rise",
+        "value": "0.7s cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Section headings rise word by word, once, as they scroll in."
+      },
+      {
+        "name": "cover-wipe",
+        "value": "0.8s cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Covers wipe up over the band's colour, once, as they scroll in."
+      },
+      {
+        "name": "glitch",
+        "value": "0.55s step-end",
+        "purpose": "One visible album cover at random tears every 1.8 to 4.5 seconds."
+      },
+      {
         "name": "hover",
         "value": "0.15s",
         "purpose": "Colour changes on hover, and the album text inset."
@@ -217,9 +232,9 @@
       "name": "Show Row",
       "kind": "custom",
       "refersTo": "show-row",
-      "description": "One date. With tickets, the whole row is a link that turns night.",
-      "html": "<div class=\"ds-shows\"><div class=\"ds-show\"><time class=\"ds-show-day\" datetime=\"2027-01-14\">14 Jan</time><div><div class=\"ds-show-city\">Kristiansand, Norway</div><div>Kilden Performing Arts Centre</div></div><div>Leprous, Thursday</div><a class=\"ds-show-buy\" href=\"#\">Tickets</a></div></div>",
-      "css": ".ds-shows { background: var(--color-ember, #ff6a2b); color: var(--color-night, #0b0f12); padding: 24px; font-family: var(--font-schibsted, 'Schibsted Grotesk', system-ui, sans-serif); font-size: 1.125rem; line-height: 1.55; } .ds-show { position: relative; display: grid; grid-template-columns: 130px minmax(0, 1fr) auto auto; align-items: center; gap: 24px; border-block: 2px solid currentColor; padding: 24px 0; transition: background-color .15s, color .15s; } .ds-show-day { font-family: var(--font-league-gothic, 'League Gothic', sans-serif); font-weight: 400; text-transform: uppercase; font-size: clamp(2.5rem, 1.7rem + 2.8vw, 4.25rem); line-height: .86; white-space: nowrap; } .ds-show-city { font-size: clamp(1.25rem, 1.05rem + .8vw, 1.625rem); font-weight: 700; line-height: 1.2; } .ds-show-buy { display: inline-flex; min-height: 56px; box-sizing: border-box; align-items: center; padding: 12px 28px; background: var(--color-night, #0b0f12); color: var(--color-snow, #f5f9fb); font-weight: 750; text-decoration: none; transition: background-color .15s, color .15s; } .ds-show-buy::after { content: ''; position: absolute; inset: 0; } .ds-show:hover, .ds-show:active { background: var(--color-night, #0b0f12); color: var(--color-snow, #f5f9fb); } .ds-show:hover .ds-show-buy, .ds-show:active .ds-show-buy { background: var(--color-ember, #ff6a2b); color: var(--color-night, #0b0f12); } .ds-show-buy:focus-visible { outline: 3px solid var(--color-night, #0b0f12); outline-offset: 4px; }"
+      "description": "One date. With tickets, the whole row is a link: a line draws under the city and the button turns snow.",
+      "html": "<div class=\"ds-shows\"><div class=\"ds-show\"><time class=\"ds-show-day\" datetime=\"2027-01-14\">14 Jan</time><div><div class=\"ds-show-city\"><span>Kristiansand, Norway</span></div><div>Kilden Performing Arts Centre</div></div><div>Leprous, Thursday</div><a class=\"ds-show-buy\" href=\"#\">Tickets</a></div></div>",
+      "css": ".ds-shows { background: var(--color-ember, #ff6a2b); color: var(--color-night, #0b0f12); padding: 24px; font-family: var(--font-schibsted, 'Schibsted Grotesk', system-ui, sans-serif); font-size: 1.125rem; line-height: 1.55; } .ds-show { position: relative; display: grid; grid-template-columns: 130px minmax(0, 1fr) auto auto; align-items: center; gap: 24px; border-block: 2px solid currentColor; padding: 24px 0; } .ds-show-day { font-family: var(--font-league-gothic, 'League Gothic', sans-serif); font-weight: 400; text-transform: uppercase; font-size: clamp(2.5rem, 1.7rem + 2.8vw, 4.25rem); line-height: .86; white-space: nowrap; } .ds-show-city { font-size: clamp(1.25rem, 1.05rem + .8vw, 1.625rem); font-weight: 700; line-height: 1.2; } .ds-show-city span { padding-bottom: 2px; background: linear-gradient(currentColor, currentColor) 0 100% / 0 4px no-repeat; transition: background-size .25s cubic-bezier(.16, 1, .3, 1); } .ds-show-buy { display: inline-flex; min-height: 56px; box-sizing: border-box; align-items: center; padding: 12px 28px; background: var(--color-night, #0b0f12); color: var(--color-snow, #f5f9fb); font-weight: 750; text-decoration: none; transition: background-color .15s, color .15s; } .ds-show-buy::after { content: ''; position: absolute; inset: 0; } .ds-show:hover .ds-show-city span, .ds-show:focus-within .ds-show-city span { background-size: 100% 4px; } .ds-show:hover .ds-show-buy, .ds-show:focus-within .ds-show-buy { background: var(--color-snow, #f5f9fb); color: var(--color-night, #0b0f12); } .ds-show-buy:focus-visible { outline: 3px solid var(--color-night, #0b0f12); outline-offset: 4px; }"
     },
     {
       "name": "Album Tile",
@@ -252,7 +267,7 @@
       "Square corners, solid buttons, 2px rules, no shadows",
       "Photos and covers in their natural colour",
       "Dry, deadpan headings with nothing above them",
-      "One entrance: his name rises once on load"
+      "His name rises once on load, and the headings follow it word by word"
     ],
     "rules": [
       {
@@ -267,7 +282,7 @@
       },
       {
         "name": "The Every Band Its Own Colour Rule",
-        "body": "On the records, the band colour sets the band line, the bar under the tile and the hover fill. A new band gets its own colour or snow, never another band's. Order the albums so no single band owns the first row.",
+        "body": "On the records, the band colour sets the band line, the bar under the tile and the hover fill. A new band gets its own colour or snow, never another band's. Albums run by release date, newest first.",
         "section": "colors"
       },
       {
@@ -297,7 +312,7 @@
       },
       {
         "name": "The One Entrance Rule",
-        "body": "One movement on load, then motion only answers the visitor. Nothing flickers, loops or fires at random times.",
+        "body": "One entrance on load, the photo fading up as the name rises. After that, each section heading and album cover enters once as it scrolls in, and one thing moves by itself: the glitch on the album covers.",
         "section": "components"
       }
     ],
@@ -306,7 +321,7 @@
       "Do start every section with its heading, and put any explanation in a full sentence below it.",
       "Do keep the dry, deadpan voice in headings, empty states and the 404 page.",
       "Do put easy to use ahead of loud: plain labels, large targets, shows first.",
-      "Do give every band its own colour on the records, and mix the order.",
+      "Do give every band its own colour on the records.",
       "Do load fonts through Astro's Fonts API and images through Astro's `<Image>` component.",
       "Do keep photos and covers in their natural colour.",
       "Do respect the reduced-motion setting in anything that moves."
@@ -316,7 +331,7 @@
       "Don't use novelty, mixed-width or distorted lettering anywhere.",
       "Don't let the site read as a Leprous page, in colour, imagery or order.",
       "Don't use metal cliches: blackletter, skulls, blood red, grunge textures or anonymous black and white.",
-      "Don't add randomly timed, looping or glitch effects.",
+      "Don't use the glitch, or anything else that moves by itself, outside the album covers.",
       "Don't set snow text on ember, blue, magenta or maple.",
       "Don't add shadows, blur, rounded corners or cards.",
       "Don't place text or badges on album covers."
@@ -325,6 +340,6 @@
   "designMdFingerprint": {
     "algorithm": "sha256",
     "normalization": "lf-v1",
-    "digest": "aac817a824afa44448835c3136203b21bf9529c1734c230631737befd756e6d8"
+    "digest": "52e5f85b6822988f4a9eb81cd4a8a6ab96278d648670b396ee782ffb7b8fdc29"
   }
 }
